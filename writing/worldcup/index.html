@@ -1,179 +1,183 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Extra Time: A Four-Decade World Cup Story — Jyothi Prakash</title>
-<meta name="description" content="From 1986 to 2022 — soccer, family, rivalries, and evolving loyalties across four decades of World Cups."/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extra Time: A Four-Decade Tale of Football, Family, Rivalries, and Evolving Loyalties</title>
+<meta name="description" content="A four-decade World Cup memory lane: football, family, sporting rivalries, and evolving loyalties.">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+:root{
+  --paper:#f7f5f0;
+  --ink:#242321;
+  --muted:#77736b;
+  --rule:#d9d5cc;
+  --accent:#8b3f32;
+  --green:#1a2e1a;
+  --site-accent:#52ae32;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  line-height:1.78;
+  font-size:18px;
+}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* NAV */
+nav{
+  background:var(--green);
+  padding:0 20px;
+  display:flex;
+  align-items:center;
+  height:46px;
+}
+.nav-crumb{
+  font-size:12px;
+  font-family:var(--sans);
+  color:rgba(255,255,255,0.55);
+  text-decoration:none;
+  white-space:nowrap;
+}
+.nav-crumb:hover{color:#fff}
+.nav-sep{
+  font-size:12px;
+  font-family:var(--sans);
+  color:rgba(255,255,255,0.3);
+  margin:0 7px;
+}
+.nav-current{
+  font-size:12px;
+  font-family:var(--sans);
+  color:rgba(255,255,255,0.85);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
 
-  :root {
-    --green: #1a2e1a;
-    --accent: #52ae32;
-    --ink: #111;
-    --muted: #666;
-    --border: #e8e4dc;
-    --bg: #f7f5f0;
-    --card: #fff;
-  }
+.page{
+  max-width:900px;
+  margin:0 auto;
+  padding:0 28px 100px;
+}
+.hero{
+  padding:92px 0 58px;
+  text-align:center;
+  border-bottom:1px solid var(--rule);
+}
+.kicker{
+  font:600 11px/1.4 var(--sans);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:24px;
+}
+h1{
+  max-width:780px;
+  margin:0 auto 22px;
+  font-weight:400;
+  font-size:clamp(38px,6vw,68px);
+  line-height:1.08;
+  letter-spacing:-.035em;
+}
+.deck{
+  max-width:700px;
+  margin:0 auto;
+  color:#5f5b54;
+  font-size:20px;
+  line-height:1.6;
+}
+.article{
+  max-width:720px;
+  margin:62px auto 0;
+}
+.article > p:first-child{
+  font-size:21px;
+  line-height:1.72;
+}
+h2{
+  margin:78px 0 20px;
+  padding-top:22px;
+  border-top:1px solid var(--rule);
+  font-weight:400;
+  font-size:clamp(28px,4vw,40px);
+  line-height:1.18;
+  letter-spacing:-.02em;
+}
+h2:first-of-type{margin-top:0}
+p{margin:0 0 24px}
+figure{
+  margin:38px 0 42px;
+}
+figure img{
+  display:block;
+  width:100%;
+  max-height:650px;
+  object-fit:contain;
+  background:#ece9e2;
+}
+figcaption{
+  margin-top:10px;
+  color:var(--muted);
+  font:italic 14px/1.5 var(--serif);
+  text-align:center;
+}
+.gallery{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:38px 0 42px;
+}
+.gallery figure{margin:0}
+.gallery img{height:310px; object-fit:cover}
+.gallery figcaption{font-size:13px}
+.rule{
+  width:44px;
+  height:1px;
+  background:var(--accent);
+  margin:52px auto;
+}
+.closing{
+  margin-top:78px;
+  padding-top:28px;
+  border-top:1px solid var(--rule);
+}
+.closing h2{border:0;padding:0;margin:0 0 20px}
 
-  html, body {
-    font-family: 'Inter', -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    min-height: 100%;
-  }
+/* FOOTER NAV */
+.article-footer-nav{
+  margin-top:56px;
+  padding-top:24px;
+  border-top:1px solid var(--rule);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-family:var(--sans);
+}
+.footer-nav-link{
+  font-size:13px;
+  color:var(--site-accent);
+  text-decoration:none;
+  font-weight:500;
+}
+.footer-nav-link:hover{text-decoration:underline}
 
-  /* NAV */
-  nav {
-    background: var(--green);
-    padding: 0 20px;
-    display: flex;
-    align-items: center;
-    height: 46px;
-    gap: 0;
-  }
-  .nav-crumb {
-    font-size: 12px;
-    color: rgba(255,255,255,0.55);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .nav-crumb:hover { color: #fff; }
-  .nav-sep {
-    font-size: 12px;
-    color: rgba(255,255,255,0.3);
-    margin: 0 7px;
-  }
-  .nav-current {
-    font-size: 12px;
-    color: rgba(255,255,255,0.85);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* ARTICLE */
-  .article-wrap {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 48px 20px 100px;
-  }
-
-  .article-tag {
-    font-size: 10px; font-weight: 600; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--accent);
-    margin-bottom: 12px;
-  }
-
-  h1.article-title {
-    font-family: 'Lora', Georgia, serif;
-    font-size: 32px; font-weight: 600;
-    line-height: 1.25;
-    color: var(--ink);
-    margin-bottom: 12px;
-  }
-
-  .article-byline {
-    font-size: 13px; color: var(--muted);
-    margin-bottom: 36px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .article-body {
-    font-family: 'Lora', Georgia, serif;
-    font-size: 18px;
-    line-height: 1.8;
-    color: #222;
-  }
-
-  .article-body p { margin-bottom: 1.4em; }
-
-  .article-body h2 {
-    font-family: 'Inter', sans-serif;
-    font-size: 13px; font-weight: 600;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    margin: 2.5em 0 .6em;
-  }
-
-  .article-body h3 {
-    font-family: 'Lora', Georgia, serif;
-    font-size: 22px; font-weight: 600;
-    color: var(--ink);
-    margin: 2em 0 .5em;
-  }
-
-  .article-body strong { font-weight: 600; }
-  .article-body em { font-style: italic; }
-
-  .article-body a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .article-body a:hover { color: #3d8f24; }
-
-  .article-body blockquote {
-    border-left: 3px solid var(--accent);
-    margin: 1.5em 0;
-    padding: .5em 0 .5em 1.2em;
-    color: #555;
-    font-style: italic;
-  }
-
-  .article-body hr {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 2.5em 0;
-  }
-
-  .article-img {
-    width: 100%;
-    border-radius: 10px;
-    margin: 1.5em 0 .6em;
-    display: block;
-  }
-  .article-img-caption {
-    font-family: 'Inter', sans-serif;
-    font-size: 12px; color: var(--muted);
-    text-align: center;
-    margin-bottom: 1.5em;
-    font-style: normal;
-  }
-
-  /* FOOTER NAV */
-  .article-footer-nav {
-    margin-top: 56px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .footer-nav-link {
-    font-size: 13px;
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: 500;
-  }
-  .footer-nav-link:hover { text-decoration: underline; }
-
-  footer {
-    text-align: center;
-    font-size: 11px;
-    color: #bbb;
-    padding: 24px 0 32px;
-    border-top: 1px solid var(--border);
-    margin-top: 20px;
-  }
+@media(max-width:650px){
+  body{font-size:17px}
+  .page{padding:0 20px 70px}
+  .hero{padding:60px 0 42px}
+  .deck{font-size:18px}
+  .article{margin-top:42px}
+  h2{margin-top:58px}
+  .gallery{grid-template-columns:1fr;gap:26px}
+  .gallery img{height:auto;max-height:none}
+}
 </style>
 </head>
 <body>
@@ -187,150 +191,100 @@
   <span class="nav-current">Extra Time</span>
 </nav>
 
-<div class="article-wrap">
+<div class="page">
+<header class="hero">
+  <div class="kicker">A World Cup Memory Lane</div>
+  <h1>Extra Time: A Four-Decade Tale of Football, Family, Rivalries, and Evolving Loyalties</h1>
+  <p class="deck">Every four years, billions of otherwise rational adults become emotionally invested in twenty-two people chasing a ball. I am one of them—and have been for as long as I can remember.</p>
+</header>
 
-  <div class="article-tag">Sports · Nostalgia</div>
+<main class="article">
+<p>With the 2026 edition still fresh on my mind, here is a walk down my World Cup memory lane: from a small locality in Mangalore with exactly one color TV to an Alaska Airlines flight over the Pacific, where a few strangers huddled around one person's spotty Wi-Fi.</p>
 
-  <h1 class="article-title">Extra Time: A Four-Decade Tale of Football, Family, Rivalries, and Evolving Loyalties</h1>
+<h2>1986: The TV That Cricket Bought</h2>
+<p>To understand why my family has a soccer World Cup story at all, you have to begin with cricket. In 1985, India won the Benson &amp; Hedges World Championship of Cricket—the "mini World Cup"—and local Mangalore hero Ravi Shastri (while he played for Mumbai, his family originated from namma Kudla, and my father apparently had seen Shastri practice in the nets near Kadri) was named Champion of Champions and won an Audi 80. My dad did not win an Audi 80, but he did watch the whole tournament at the one house in the neighborhood with a color TV.</p>
+<p>Channel 9's coverage of cricketers in colored clothing, he felt, was not meant for black and white.</p>
+<figure><img src="1985_champs.png" alt="Indian Cricket Team with the World Championship of Cricket Trophy"><figcaption>Indian Cricket Team with the World Championship of Cricket Trophy.</figcaption></figure>
+<p>So when the 1986 World Cup arrived, Dad decided he was done watching Sporting Spectacles from other people's living rooms; bought a color TV for our house, for the then princely sum of ₹9,000.</p>
+<figure><img src="1986_me_and_tv.png" alt="The author and his older brother standing beside a Solidaire television in 1986"><figcaption>My older brother—and part of me!—standing next to our Solidaire from 1986.</figcaption></figure>
 
-  <div class="article-byline">By Jyothi Prakash &nbsp;·&nbsp; Written ahead of the 2026 World Cup</div>
+<p>What I remember is Maradona lifting the trophy for Argentina, and my dad looking at me—a short, curly-haired kid with a suspiciously square face—and declaring that I looked just like him. In
+hindsight, I'm fairly certain this was less an objective scouting report and more an example of the Kannada proverb "hettavarige heggana muddu" — to a parent, even a bandicoot looks adorable, which
+I'll take the liberty of paraphrasing as: to a parent, every child looks like their favorite sportsman. And just like that, "Argentina fan" was implanted into my identity before I even knew what a corner kick
+was. I had not chosen a team. The team was thrust on me!</p>
+<figure><img src="1986_maradona_trophy.png" alt="Diego Maradona holding the 1986 World Cup trophy"><figcaption>Maradona with the 1986 trophy.</figcaption></figure>
 
-  <div class="article-body">
+<h2>1990: The Upset, the Comeback, and a Nap That Cost Me a Final</h2>
+<p>By 1990, I was old enough to follow along, though "follow along" mostly meant tracking my supposed doppelganger and whichever team he played for.</p>
+<p>Argentina, the defending champions, opened by losing 0–1 to Cameroon and Roger Milla—a result still invoked whenever soccer needs to remind us it respects no reputation. Somehow, against all logic, Argentina clawed its way back to the final. I fully intended to watch it. I really did. Instead, I fell asleep—and woke up to secondhand heartbreak delivered by my uncles (I was visiting relatives). Argentina had lost. I mourned appropriately, despite having witnessed none of it.</p>
 
-    <p>Every four years, something irrational happens to me. A tournament begins on the other side of the world — in time zones I would never otherwise observe — and I find myself emotionally invested in the fortunes of nations I have no passport to, rooting for players who have no idea I exist. I have missed sleep, skipped plans, and once — memorably — followed a final on a flight using spotty in-flight Wi-Fi, refreshing a live score page over the Pacific Ocean.</p>
+<h2>1994: A Defection, a Rivalry, and Rising Tempers at Home</h2>
+<p>This is where things get interesting. A classmate confidently told me Brazil were the favorites. I did some light research (asked a few more people, read the latest "Sports Star" in the library, etc.) and confirmed he was not wrong. Pelé himself was praising a kid named Romario as the next big thing. I was too young to have a sporting loyalty of my own, especially with my own country absent. If Brazil were the favorites, then obviously I should support Brazil. It seemed perfectly logical at the time. So I adopted Brazil: Romario, Dunga, Bebeto, and company.</p>
+<figure><img src="1994_brazil_team.png" alt="Brazil's 1994 World Cup team"><figcaption>Brazil's 1994 World Cup team.</figcaption></figure>
+<p>There was also the small matter of Bulgaria. Stoichkov and Lechkov stunned the defending champions Germany in the quarterfinals, knocking them out cold, and I will admit to feeling a deeply satisfying, entirely unearned sense of justice about it — Germany had broken my little napping heart four years earlier, so as far as I was concerned, this was the universe settling old accounts on my behalf. There's also a joke that made the rounds after that game — a German player, stretchered off after Matthäus put them 1–0 up, wakes up in the locker room fully confident his team is through, and asks for the final score. "2–1," someone tells him. "Who scored the other goal?" he asks. The names Stoichkov and Lechkov come back, and he promptly faints again. I have no idea if it's true!</p>
+<figure><img src="1994_bulgaria_germany_lechkov.png" alt="Yordan Lechkov scoring his iconic header as Bulgaria defeated Germany"><figcaption>Yordan Lechkov's iconic header as Bulgaria stunned defending champions Germany.</figcaption></figure>
+<p>My older brother, meanwhile, bled orange for the Netherlands—Gullit, Rijkaard, Van Basten, the whole Dutch aristocracy. He insisted, with real conviction, that poor officiating had doomed the Dutch in their quarterfinal against Brazil: the match was tied 2–2 when Branco scored from nowhere on a free kick, and my brother has argued for three decades that two of Brazil's three goals should have been called offside. It is probably more coincidence than conspiracy that he often rooted for whoever my team was playing, though as the older brother he would likely claim it was the other way around :). Credit where due: he was also the first to educate me on club football, back when I had no idea AC Milan existed, let alone that it ran on the same Dutch trio—or that Napoli was led by a diminutive Argentine of some renown. The rivalry extended beyond soccer. In tennis, I was Team Lendl mostly because he was ranked No. 1, while my brother was firmly Team Becker, a split that may have had more to do with our dad's preferences than anything either of us reasoned out independently. Every oldest son, in the end, follows his own heart. Baggio had always been his second favorite, behind the Orange trio, which made his heartbreak all the more understandable when Baggio skied that penalty in the final. Brazil eventually beat Italy on penalties—a result my brother took a couple of days to come to terms with.</p>
+<figure><img src="1994_milan_dutch_trio.png" alt="The AC Milan Dutch trio: Gullit, Van Basten, and Rijkaard"><figcaption>The AC Milan Dutch trio: Gullit, Van Basten, and Rijkaard.</figcaption></figure>
 
-    <p>This is a story about that tournament. It is also a story about a color television, a grandfather who liked Argentina, and the peculiar way that football loyalties are inherited, abandoned, and rebuilt across a lifetime.</p>
+<h2>1998: Ronaldo, Rivaldo, Roberto Carlos, and One Frenchman Who Ruined Everything</h2>
+<p>Four years later, Brazil looked unstoppable: Ronaldo, Rivaldo, Roberto Carlos. On paper, no team on Earth had any business beating them. Then they met Zinedine Zidane, who apparently had not read the paper.</p>
+<figure><img src="1998_newspaper_brazil_france.png" alt="Newspaper headline announcing France 3, Brazil 0"><figcaption>The morning-after headline: France 3, Brazil 0.</figcaption></figure>
+<p>I was so nervous before the final that I avoided watching it altogether and waited for the morning newspaper like some pre-broadband monk. When the headline finally arrived, it was brutal: Brazil 0, France 3. I was devastated by a scoreline I had not even watched happen!</p>
 
-    <hr/>
+<h2>2002: The Blackout Final and a Redemption</h2>
+<p>2002 was supposed to be my redemption arc as a viewer—the year I would again watch the final live. Naturally, the power went out. This was small-town India before home generators were common, so a power cut meant a total blackout: no TV, no cable, no internet, nothing.</p>
+<figure><img src="2002_ronaldo_trophy.png" alt="Ronaldo with the 2002 World Cup trophy"><figcaption>Ronaldo with the 2002 World Cup trophy.</figcaption></figure>
+<p>My dad, ever the planner, had arranged to watch the final on a big screen at a paid event in a fancy restaurant, leaving me at home to pace and curse my helplessness. When he returned, he brought the news: Brazil 2, Germany 0, and Ronaldo redeemed himself for the 1998 miss, with two goals. I had not seen a minute of it, but I accepted the relief, however it came.</p>
 
-    <h2>1986</h2>
-    <h3>How it began: a TV and a team</h3>
+<h2>2006: Boise, and a Very Specific Kind of Schadenfreude</h2>
+<p>By 2006, I was in Boise, thousands of miles from the banter, family arguments, and general chaos that made World Cups feel like World Cups. Without my dad and brothers in the mix, the tournament did not land the same way, so I mostly tuned out—except for one very specific grudge.</p>
+<figure><img src="2006_zidane_headbutt.png" alt="Zinedine Zidane's infamous headbutt in the 2006 final"><figcaption>Zidane's infamous headbutt in the 2006 final.</figcaption></figure>
+<p>I wanted France to lose. More precisely, I wanted Zidane to lose, as payback for what he had done to Brazil eight years earlier. Looking back, it was admittedly petty, but teenage grudges have a long shelf life.</p>
+<p>Did the universe deliver? Yes: Zidane was sent off in the final for a head-butt that will outlive us all, and Italy won the title. I will not lie—I felt a flicker of satisfaction. But it faded quickly once the context emerged: Materazzi had reportedly provoked Zidane by going after his family, and that is a line I do not think sport should ever cross. Insult a man's game all you want. Leave his family out of it. For me, it remains one of the saddest endings to a great career.</p>
 
-    <p>The year was 1986. India had just won the Cricket World Cup — or rather, had won it the year before, in 1983, but the afterglow was still warm, and my family had recently acquired a color television set, partly to watch the celebrations. It was the kind of purchase that felt momentous at the time: a large wooden cabinet with a curved screen and a small handful of channels.</p>
+<h2>2010: Michigan, Between Two Lives</h2>
+<p>In 2010, I was in Michigan, newly out of grad school and enjoying a bit of time off before rejoining the workforce. Again, there was no banter, no household chaos, no uncles delivering bad news the next morning. The tournament passed in the background, a footnote wedged between one chapter of life and the next.</p>
+<p>I did, at least, root for the Netherlands in the final—my brother's team, finally within reach of the trophy that had eluded them for so long. It wasn't to be; Spain beat them in the final. By then my brother had gone thoroughly cynical about the whole thing anyway. He said no amount of future World Cups could ever make up for Gullit, Rijkaard, and Van Basten not winning one back in the '90s—as far as he was concerned, that was the version of the Dutch that deserved it, and the debt was never really repaid.</p>
 
-    <img class="article-img" src="https://jptrish.github.io/extra-time-world-cup/1985_champs.png" alt="1985 Cricket World Champions"/>
-    <div class="article-img-caption">The 1985 cricket champions — the afterglow that brought a color TV into our home.</div>
+<h2>2014: Messi, My Boss, and the Best Kind of Office Bonding</h2>
+<p>2014 was the first time since 2002 that I was truly locked in, for two reasons. First, my then boss, Luis, was a hardcore Argentina fan, and his boss, Jim, was one of those rare leaders who understood global markets and global culture/sports in equal measure—the kind of person who could read a room in Buenos Aires as easily as one in the Bay Area. Bonding with both of them over the tournament, including watching games in an office conference room, remains one of my favorite work memories that had nothing to do with work. It is funny how much easier work conversations become when everyone is emotionally invested in something completely unrelated. We even ended up at an industry conference in San Antonio during the tournament, which meant more socializing, more football, and a room full of grown professionals losing their minds when Clint Dempsey scored against Ghana less than 30 seconds into the game to help USA win that game.</p>
+<p>Second: Messi was at his absolute peak, and as a lifelong Latin American football sympathizer, I was fully invested.</p>
+<p>And then, true to form, it all fell apart. Brazil's 7–1 collapse against Germany in the semifinal was so unbelievable and humiliating that I stopped watching after twenty minutes—a level of secondhand embarrassment usually reserved for watching someone bomb a speech on stage. Argentina then lost the final 0–1 to Germany, and I remember thinking with real certainty that this was it for Messi.</p>
+<p>Turns out I was wrong. Wonderfully, spectacularly wrong.</p>
+<div class="gallery">
+<figure><img src="2014_luis.png" alt="A team fun event with Luis"><figcaption>A team fun event with Luis (unrelated to the 2014 World Cup).</figcaption></figure>
+<figure><img src="2014_jim.png" alt="Sharing the stage with Jim during an offsite fun event"><figcaption>Sharing the stage with Jim during an offsite fun event ("Call Me Al"). Also unrelated to the 2014 World Cup.</figcaption></figure>
+</div>
 
-    <p>My grandfather, who had opinions about most things, declared that in football, we supported Argentina. This was not negotiable. Diego Maradona was, he explained, the greatest player in the world, and Argentina were therefore the team worth watching. I was perhaps six years old. I accepted this logic entirely.</p>
+<h2>2018: Outvoted by Family Elders</h2>
+<p>In 2018, I was visiting family in India, surrounded by gatherings, home-cooked food, and relatives I do not see nearly often enough. I caught a game here and there, but "tuned in" would be generous. Every time I tried to sneak away for a key match, some elder would appear with a version of, "What are you watching? Come talk to us. You are barely here."</p>
+<figure><img src="2018_mbappe.png" alt="A teenage Kylian Mbappé announcing himself on the world stage"><figcaption>A teenage Kylian Mbappé announcing himself on the world stage.</figcaption></figure>
+<p>I lost that argument every time—and, in hindsight, rightly so.</p>
+<p>The one thing that did cut through, even amid another LATAM letdown, was a teenager named Mbappé bursting onto the scene with the kind of debut performance that makes you sit up regardless of which elder is currently talking over the TV.</p>
 
-    <img class="article-img" src="https://jptrish.github.io/extra-time-world-cup/1986_me_and_tv.png" alt="Me and the TV, 1986"/>
-    <div class="article-img-caption">Me, the TV, and the beginning of a lifelong football habit.</div>
+<h2>2022: Redemption, Somewhere Over the Pacific</h2>
+<p>Then came 2022—the one that stays with me, oddly enough, not because of anything I watched on a screen. My family and I were on a flight to Kauai, and exactly one passenger near our row had spotty internet during the final.</p>
+<p>Word spread quickly, and soon a small crowd of strangers gathered around that seat, tracking the score on someone else's phone. Every penalty kick set off cheers from one faction or another, depending on whether they were Team Argentina or Team France.</p>
+<p>When Argentina finally won, the plane practically erupted. It felt as if most of the cabin had been on the same side all along, cheering for Messi to win the one prize that had eluded him since 2006.</p>
+<p>The moment we checked into our hotel, I fired off an email to Luis, my old Argentina-supporting boss from 2014: "He did it." I imagine it carried something close to the satisfaction a certain POTUS might've felt calling his predecessor to deliver news of a completely different, equally long-awaited redemption.</p>
+<div class="gallery">
+<figure><img src="2022_kalalau_trail.png" alt="The author on the Kalalau Trail in Kauai"><figcaption>On the Kalalau Trail in Kauai.</figcaption></figure>
+<figure><img src="2022_tunnels_beach.png" alt="The author with family at Tunnels Beach"><figcaption>On Tunnels Beach with family.</figcaption></figure>
+</div>
 
-    <p>Argentina won the World Cup that year. I remember very little of it except the feeling — the sense that something important had happened, and that we were on the right side of it.</p>
+<section class="closing">
+<h2>A final thought</h2>
+<p>So that is four decades of World Cups: blackouts, borrowed TVs, a brother seemingly destined to occupy the opposite side of the room, a boss who could read Buenos Aires and Wall Street with equal fluency, and a plane full of strangers united by one man's penalty kick.</p>
+<p>The teams have changed, the players have changed, and I have apparently changed loyalties more often than I would like to admit.</p>
+<p>Maybe that's the real tradition. Not supporting Brazil or Argentina. Not winning or losing. Just finding myself, every four years, emotionally invested and going down memory lane, all over again.</p>
+</section>
 
-    <img class="article-img" src="https://jptrish.github.io/extra-time-world-cup/1986_maradona_trophy.png" alt="Maradona lifting the 1986 World Cup trophy"/>
-    <div class="article-img-caption">Maradona with the trophy. My grandfather's team, delivered.</div>
+<div class="article-footer-nav">
+  <a class="footer-nav-link" href="/writing/dosepocalypse">← Dose-pocalypse</a>
+  <a class="footer-nav-link" href="/writing">All Writing →</a>
+</div>
 
-    <hr/>
-
-    <h2>1990</h2>
-    <h3>The first heartbreak</h3>
-
-    <p>Argentina did not win in 1990. They reached the final, lost to West Germany, and I experienced, for the first time, the particular grief of a World Cup exit. I also missed the final — fell asleep, apparently — which added a layer of personal humiliation to the sporting one.</p>
-
-    <p>What I remember most clearly from that tournament is not Argentina at all, but Cameroon — their shock victory over Argentina in the opening match, Roger Milla's corner-flag dance, the sense that the script had been torn up. It was my first lesson in the World Cup's essential nature: the best story does not always feature the team you are supporting.</p>
-
-    <hr/>
-
-    <h2>1994</h2>
-    <h3>A second team, and a sibling rivalry</h3>
-
-    <p>By 1994, allegiances in my household had fractured along sibling lines. My sister had, for reasons I never fully understood, decided to support the Netherlands. I had drifted — with the particular opportunism of a teenager — toward Brazil, while maintaining a residual affection for Argentina. This was, I now recognize, a betrayal of everything my grandfather had taught me.</p>
-
-    <img class="article-img" src="https://jptrish.github.io/extra-time-world-cup/1994_brazil_team.png" alt="Brazil 1994 squad"/>
-    <div class="article-img-caption">The 1994 Brazil squad — my new team, to my grandfather's probable disappointment.</div>
-
-    <p>Brazil won. My sister's Netherlands were eliminated in the quarterfinals. The tournament also gave us Bulgaria's remarkable run — including their win over Germany — which felt, at the time, like evidence that anything was possible in football, if you stayed awake long enough to watch it.</p>
-
-    <img class="article-img" src="https://jptrish.github.io/extra-time-world-cup/1994_bulgaria_germany_lechkov.png" alt="Bulgaria vs Germany — Lechkov's header"/>
-    <div class="article-img-caption">Lechkov's header against Germany. The tournament script, torn up.</div>
-
-    <img class="article-img" src="https://jptrish.github.io/extra-time-world-cup/1994_milan_dutch_trio.png" alt="The Dutch trio at Milan"/>
-    <div class="article-img-caption">My sister's Netherlands — a sibling rivalry that outlasted the tournament.</div>
-
-    <hr/>
-
-    <h2>1998</h2>
-    <h3>France, Zidane, and a newspaper headline</h3>
-
-    <p>I learned that Brazil had lost the 1998 final not from television, but from a newspaper headline the following morning. We did not have cable at the time, and the final was played in what, for us, was the middle of the night. I remember the headline clearly — the defeat felt unreal, abstracted, like reading about history rather than experiencing it.</p>
-
-    <p>France won, and Zidane was magnificent. I stored this away as a data point: sometimes the team you are not supporting wins, and the team that wins is beautiful to watch, and both things can be true at once.</p>
-
-    <hr/>
-
-    <h2>2002</h2>
-    <h3>A power cut and a father</h3>
-
-    <p>The 2002 World Cup final was won by Brazil, defeating Germany in Yokohama. I know this because my father told me. There was a power cut during the match — not unusual in those years — and by the time it was restored, the game was over. My father had somehow found out the result and delivered it with the solemnity of someone bearing important news, which, in our household, it was.</p>
-
-    <p>What I remember most from that tournament is Ronaldo's hat in the final, and the fact that South Korea reached the semifinals, which seemed, at the time, like the kind of thing that only happened in dreams.</p>
-
-    <hr/>
-
-    <h2>2006</h2>
-    <h3>Boise, Idaho, and the headbutt</h3>
-
-    <p>By 2006, I was living in Boise, Idaho — newly arrived in the United States, still figuring out how to navigate the gap between the country I had imagined and the one I was actually in. The World Cup was a strange comfort: a familiar ritual in an unfamiliar place.</p>
-
-    <p>The final, of course, produced the headbutt. Zidane — the same Zidane I had admired in 1998 — walked up to Marco Materazzi and head-butted him in the chest, was sent off, and France lost on penalties. I have thought about that moment many times since. It was, in its way, the most human thing I had ever seen at a World Cup: a great player, in his final professional match, losing control. The mythology of sport requires its heroes to be larger than life. Zidane reminded us that they are not.</p>
-
-    <hr/>
-
-    <h2>2010</h2>
-    <h3>Michigan, and Spain's golden era</h3>
-
-    <p>I watched the 2010 final in Michigan, in a living room with friends from several different countries, each of us pretending to have stronger opinions about Spain and the Netherlands than we actually did. Spain won — Iniesta, the goal in extra time, the entire golden generation finally delivering what everyone had been waiting for.</p>
-
-    <p>What I remember most is the vuvuzelas. The constant, droning hum of them through every broadcast. I found them irritating at first, then strangely comforting — a reminder that the World Cup was happening somewhere real, somewhere physical, somewhere that was not my living room in Michigan.</p>
-
-    <hr/>
-
-    <h2>2014</h2>
-    <h3>An Argentina-supporting boss, and Messi's peak</h3>
-
-    <p>By 2014, I was working in an office where my manager was an ardent Argentina supporter. This created, for the first time since my grandfather's declaration in 1986, a social context for Argentina allegiance. We watched matches together, discussed tactics we did not fully understand, and invested ourselves in Messi's tournament in a way that felt personal.</p>
-
-    <p>Germany won, 7-1 against Brazil in the semifinal, and then defeated Argentina in the final. My manager took it badly. I took it, perhaps surprisingly, philosophically: Messi had been magnificent, Germany had been better, and there was always 2018.</p>
-
-    <hr/>
-
-    <h2>2018</h2>
-    <h3>Family obligations, and a teenager named Mbappé</h3>
-
-    <p>I was in India for much of the 2018 World Cup, attending to family obligations, which meant watching matches in various states of jet lag and family chaos. France won, defeating Croatia in the final. Mbappé was 19, scored twice, and looked like someone who had arrived from the future.</p>
-
-    <p>Argentina were eliminated in the round of 16, by France, with Mbappé scoring twice. My manager sent me a rueful message from across the world. I replied with appropriate sympathy.</p>
-
-    <hr/>
-
-    <h2>2022</h2>
-    <h3>A flight to Kauai, and Argentina</h3>
-
-    <p>I followed the 2022 final on a flight to Kauai. This is as good a summary as any of how my relationship to the World Cup has evolved: I was on my way to something beautiful, tracking something else beautiful on a screen in the sky, over the Pacific Ocean, refreshing a page that kept failing to load.</p>
-
-    <p>Argentina won. Messi finally lifted the trophy. I was somewhere over the Pacific, watching in the dark, with a small screen and unreliable Wi-Fi, and I was entirely happy about it.</p>
-
-    <p>My grandfather would have approved.</p>
-
-    <hr/>
-
-    <p>The 2026 World Cup will be played in North America — in cities I have lived in, or driven through, or flown over. For the first time in my life, the tournament will be physically near. I will, I am certain, watch too many matches and sleep too little and feel, once again, the irrational joy of being invested in something that has nothing to do with me.</p>
-
-    <p>Some traditions are worth keeping.</p>
-
-  </div><!-- /article-body -->
-
-  <div class="article-footer-nav">
-    <a class="footer-nav-link" href="/writing/dosepocalypse">← Dose-pocalypse</a>
-    <a class="footer-nav-link" href="/writing">All Writing →</a>
-  </div>
-
-</div><!-- /article-wrap -->
-
-<footer>
-  © 2026 Jyothi Prakash · <a href="/" style="color:#bbb">jyothiprakash.com</a>
-</footer>
-
+</main>
+</div>
 </body>
 </html>
