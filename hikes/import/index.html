@@ -79,7 +79,7 @@
   #lock-error { color: var(--danger); font-size: 13px; margin-bottom: 10px; min-height: 18px; }
 
   /* MAIN APP */
-  #app { display: block; }
+  #app { display: none; }
 
   /* UPLOAD ZONE */
   .upload-zone {
@@ -371,8 +371,18 @@
   <span class="title">Import</span>
 </nav>
 
+<!-- LOCK SCREEN -->
+<div id="lock-screen" class="container">
+  <div class="lock-icon">🔒</div>
+  <h2>Hike Importer</h2>
+  <p>This tool is password-protected. Enter your passphrase to continue.</p>
+  <input type="password" id="pw-input" placeholder="Passphrase" autocomplete="current-password" />
+  <div id="lock-error"></div>
+  <button class="btn btn-primary" style="width:100%" onclick="checkPassword()">Unlock</button>
+</div>
+
 <!-- MAIN APP -->
-<div id="app" style="display:block">
+<div id="app">
   <div class="container">
     <h1>🥾 Hike Manager</h1>
     <p class="subtitle">Import from GPX, or edit existing entries directly.</p>
@@ -380,6 +390,7 @@
     <div class="tab-bar">
       <button class="tab-btn active" onclick="switchTab('import')">📂 Import from GPX</button>
       <button class="tab-btn" onclick="switchTab('edit')">✏️ Edit Existing</button>
+      <button class="tab-btn" style="margin-left:auto;font-size:12px;color:var(--muted)" onclick="sessionStorage.removeItem('hike-import-auth');location.reload()">🔒 Lock</button>
     </div>
 
     <!-- ══ TAB: IMPORT ══ -->
