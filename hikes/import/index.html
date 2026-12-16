@@ -223,12 +223,56 @@
     background: var(--dupe-bg);
     border: 1px solid var(--dupe-border);
     border-radius: 6px;
-    padding: 6px 10px;
+    padding: 8px 12px;
     margin-top: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    margin-bottom: 10px;
   }
+  .dupe-note p { margin-bottom: 8px; }
+  .dupe-mode-toggle { display: flex; gap: 8px; margin-top: 6px; }
+  .dupe-mode-btn {
+    font-size: 12px; font-weight: 600; padding: 4px 12px;
+    border-radius: 6px; border: 1.5px solid var(--dupe-border);
+    cursor: pointer; background: white; color: var(--dupe);
+    transition: all 0.15s;
+  }
+  .dupe-mode-btn.active { background: var(--dupe); color: white; border-color: var(--dupe); }
+
+  /* TABS */
+  .tab-bar {
+    display: flex; gap: 0; margin-bottom: 28px;
+    border-bottom: 2px solid var(--border);
+  }
+  .tab-btn {
+    padding: 10px 20px; font-size: 14px; font-weight: 600;
+    border: none; background: none; cursor: pointer; color: var(--muted);
+    border-bottom: 2px solid transparent; margin-bottom: -2px;
+    transition: all 0.15s;
+  }
+  .tab-btn.active { color: var(--green); border-bottom-color: var(--accent); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* EDIT EXISTING */
+  .edit-search {
+    width: 100%; padding: 10px 14px; font-size: 14px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    outline: none; margin-bottom: 16px;
+  }
+  .edit-search:focus { border-color: var(--accent); }
+  .edit-hike-row {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 10px;
+    cursor: pointer; transition: border-color 0.15s;
+  }
+  .edit-hike-row:hover { border-color: var(--accent-light); }
+  .edit-hike-row.open { border-color: var(--accent); }
+  .edit-row-header { display: flex; justify-content: space-between; align-items: center; }
+  .edit-row-name { font-size: 14px; font-weight: 600; }
+  .edit-row-loc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .edit-row-body { display: none; margin-top: 14px; }
+  .edit-hike-row.open .edit-row-body { display: block; }
+  .edit-chevron { font-size: 12px; color: var(--muted); transition: transform 0.2s; }
+  .edit-hike-row.open .edit-chevron { transform: rotate(180deg); }
 
   /* ACTION BAR */
   #action-bar {
@@ -340,52 +384,75 @@
 <!-- MAIN APP -->
 <div id="app">
   <div class="container">
-    <h1>🥾 Hike Importer</h1>
-    <p class="subtitle">Export a GPX from AllTrails → drop it here → pick your hikes → copy the snippet.</p>
+    <h1>🥾 Hike Manager</h1>
+    <p class="subtitle">Import from GPX, or edit existing entries directly.</p>
 
-    <!-- UPLOAD -->
-    <div class="upload-zone" id="drop-zone" onclick="document.getElementById('gpx-input').click()">
-      <div class="icon">📂</div>
-      <h3>Drop your AllTrails GPX here</h3>
-      <p>Or click to browse. Export from AllTrails → My Profile → Completed Activities → Export GPX.</p>
-      <input type="file" id="gpx-input" accept=".gpx,application/gpx+xml" />
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('import')">📂 Import from GPX</button>
+      <button class="tab-btn" onclick="switchTab('edit')">✏️ Edit Existing</button>
     </div>
 
-    <!-- FILTER BAR (shown after parse) -->
-    <div id="filter-bar" style="display:none">
-      <label for="date-filter">Show hikes after:</label>
-      <input type="date" id="date-filter" oninput="applyFilter()" />
-      <span class="count" id="filter-count"></span>
-    </div>
+    <!-- ══ TAB: IMPORT ══ -->
+    <div class="tab-pane active" id="tab-import">
 
-    <!-- RESULTS -->
-    <div id="results-section">
-      <div class="select-all-row">
-        <input type="checkbox" id="select-all" onchange="toggleSelectAll()" />
-        <label for="select-all">Select all visible hikes</label>
+      <!-- UPLOAD -->
+      <div class="upload-zone" id="drop-zone" onclick="document.getElementById('gpx-input').click()">
+        <div class="icon">📂</div>
+        <h3>Drop your AllTrails GPX here</h3>
+        <p>Or click to browse. Export from AllTrails → My Profile → Completed Activities → Export GPX.</p>
+        <input type="file" id="gpx-input" accept=".gpx,application/gpx+xml" />
       </div>
-      <div id="hike-list"></div>
-    </div>
 
-    <!-- ACTION BAR -->
-    <div id="action-bar" style="display:none">
-      <div>
-        <div class="sel-count" id="sel-count-label">0 hikes selected</div>
-        <div class="sel-sub">Ready to generate map entries</div>
+      <!-- FILTER BAR (shown after parse) -->
+      <div id="filter-bar" style="display:none">
+        <label for="date-filter">Show hikes after:</label>
+        <input type="date" id="date-filter" oninput="applyFilter()" />
+        <span class="count" id="filter-count"></span>
       </div>
-      <button class="btn btn-white" onclick="generateSnippet()">Generate Snippet →</button>
-    </div>
 
-    <!-- OUTPUT -->
-    <div id="output-section">
-      <h2>📋 Copy this into your hike map</h2>
-      <p>Open <code>hikes/index.html</code>, find the <code>var hikes=[</code> array, and paste these entries before the closing <code>]</code>.</p>
-      <div id="output-code"></div>
-      <div class="copy-row">
-        <button class="btn btn-primary btn-sm" id="copy-btn" onclick="copySnippet()">Copy to clipboard</button>
-        <span class="copy-hint" id="copy-hint">Paste at the end of your hikes array in hikes/index.html</span>
+      <!-- RESULTS -->
+      <div id="results-section">
+        <div class="select-all-row">
+          <input type="checkbox" id="select-all" onchange="toggleSelectAll()" />
+          <label for="select-all">Select all visible hikes</label>
+        </div>
+        <div id="hike-list"></div>
       </div>
-    </div>
+
+      <!-- ACTION BAR -->
+      <div id="action-bar" style="display:none">
+        <div>
+          <div class="sel-count" id="sel-count-label">0 hikes selected</div>
+          <div class="sel-sub">Ready to generate map entries</div>
+        </div>
+        <button class="btn btn-white" onclick="generateSnippet()">Generate Snippet →</button>
+      </div>
+
+      <!-- OUTPUT -->
+      <div id="output-section">
+        <h2>📋 Copy this into your hike map</h2>
+        <p>Open <code>hikes/index.html</code> and apply the changes described below.</p>
+        <div id="output-code"></div>
+        <div class="copy-row">
+          <button class="btn btn-primary btn-sm" id="copy-btn" onclick="copySnippet('output-code','copy-btn')">Copy to clipboard</button>
+        </div>
+      </div>
+
+    </div><!-- /tab-import -->
+
+    <!-- ══ TAB: EDIT EXISTING ══ -->
+    <div class="tab-pane" id="tab-edit">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Search your existing hikes, edit any field, then copy the corrected line to paste into <code>hikes/index.html</code>.</p>
+      <input class="edit-search" id="edit-search" placeholder="Search by name or location…" oninput="filterEditList()" />
+      <div id="edit-hike-list"></div>
+      <div id="edit-output-section" style="display:none;margin-top:24px">
+        <h2 style="font-size:18px;font-weight:700;margin-bottom:8px;color:var(--green)">📋 Find &amp; replace this line</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">In <code>hikes/index.html</code>, find the entry with <code>id:"<span id="edit-out-id"></span>"</code> and replace the whole object with:</p>
+        <div id="edit-output-code" style="background:#1a1a1a;color:#a8e6a8;padding:20px;border-radius:10px;font-family:monospace;font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre;margin-bottom:12px"></div>
+        <button class="btn btn-primary btn-sm" id="edit-copy-btn" onclick="copySnippet('edit-output-code','edit-copy-btn')">Copy to clipboard</button>
+      </div>
+    </div><!-- /tab-edit -->
+
   </div>
 </div>
 
@@ -696,47 +763,66 @@ function renderHikes() {
       ? `<span class="dupe-badge">♻️ Already logged</span>`
       : '';
 
+    // Pre-fill from existing entry for dupes, blank for new
+    const src = dupe ? dupe.existing : h;
+    const fLoc  = dupe ? (dupe.existing.loc  || h.loc)  : h.loc;
+    const fGeo  = dupe ? (dupe.existing.geo  || h.geo)  : h.geo;
+    const fCat  = dupe ? (dupe.existing.cat  || h.cat)  : h.cat;
+    const fPhoto= dupe ? (dupe.existing.photo|| h.photo) : h.photo;
+    const fAt   = dupe ? (dupe.existing.at   || h.at)   : h.at;
+    const fDiff = dupe ? (dupe.existing.diff || h.diff)  : h.diff;
+    const fName = dupe ? dupe.existing.name : h.name;
+    if (dupe) { h._dupeMode = 'repeat'; } // default for dupes
+
     const dupeNote = dupe ? `
       <div class="dupe-note">
-        ♻️ Looks like a repeat of <strong>${dupe.existing.name}</strong> (${dupeMatchHint}).
-        If you select it, the snippet will <strong>increment the repeat count</strong> on that entry instead of adding a new one.
+        <p>♻️ Matches existing entry: <strong>${dupe.existing.name}</strong> (${dupeMatchHint}).</p>
+        <p style="font-size:12px;color:var(--dupe);margin-bottom:6px">Choose what selecting this hike should do:</p>
+        <div class="dupe-mode-toggle">
+          <button class="dupe-mode-btn active" data-idx="${h._idx}" data-mode="repeat" onclick="setDupeMode(this)">🔁 Increment repeat count</button>
+          <button class="dupe-mode-btn" data-idx="${h._idx}" data-mode="replace" onclick="setDupeMode(this)">✏️ Replace/correct entry</button>
+        </div>
       </div>` : '';
 
-    // For dupes, hide the full edit fields — just show the note
-    const editFields = dupe ? '' : `
-        <div class="hike-fields">
+    // Edit fields — always shown for new; hidden in repeat mode for dupes
+    const editFields = `
+        <div class="hike-fields" data-dupe-fields="${h._idx}" ${dupe ? 'style="display:none"' : ''}>
           <div class="field-group">
-            <label>Trail Name (edit if needed)</label>
-            <input type="text" data-field="name" data-idx="${h._idx}" value="${h.name}" oninput="updateField(this)" />
+            <label>Trail Name</label>
+            <input type="text" data-field="name" data-idx="${h._idx}" value="${fName.replace(/"/g,'&quot;')}" oninput="updateField(this)" />
           </div>
           <div class="field-group">
             <label>Location (e.g. "Yosemite NP, CA")</label>
-            <input type="text" data-field="loc" data-idx="${h._idx}" value="${h.loc}" placeholder="Park / Region, State" oninput="updateField(this)" />
+            <input type="text" data-field="loc" data-idx="${h._idx}" value="${fLoc.replace(/"/g,'&quot;')}" placeholder="Park / Region, State" oninput="updateField(this)" />
           </div>
           <div class="field-group">
             <label>Difficulty</label>
             <select data-field="diff" data-idx="${h._idx}" onchange="updateField(this)">
-              ${['Easy','Moderate','Hard','Epic'].map(d => `<option${d===h.diff?' selected':''}>${d}</option>`).join('')}
+              ${['Easy','Moderate','Hard','Epic'].map(d => `<option${d===fDiff?' selected':''}>${d}</option>`).join('')}
             </select>
           </div>
           <div class="field-group">
             <label>Geo Tag (AK, SW, WA, CA…)</label>
-            <input type="text" data-field="geo" data-idx="${h._idx}" value="${h.geo}" placeholder="2-letter region" maxlength="4" oninput="updateField(this)" />
+            <input type="text" data-field="geo" data-idx="${h._idx}" value="${fGeo}" placeholder="2-letter region" maxlength="4" oninput="updateField(this)" />
           </div>
           <div class="field-group">
             <label>Category</label>
             <select data-field="cat" data-idx="${h._idx}" onchange="updateField(this)">
-              <option value="np"${h.cat==='np'?' selected':''}>National Park</option>
-              <option value="other"${h.cat==='other'?' selected':''}>Other</option>
+              <option value="np"${fCat==='np'?' selected':''}>National Park</option>
+              <option value="bayarea"${fCat==='bayarea'?' selected':''}>Bay Area</option>
+              <option value="ca"${fCat==='ca'?' selected':''}>California</option>
+              <option value="hawaii"${fCat==='hawaii'?' selected':''}>Hawaii</option>
+              <option value="intl"${fCat==='intl'?' selected':''}>International</option>
+              <option value="other"${(fCat==='other'||!fCat)?' selected':''}>Other</option>
             </select>
           </div>
           <div class="field-group">
             <label>Photo key (e.g. "yos", "glacier")</label>
-            <input type="text" data-field="photo" data-idx="${h._idx}" value="${h.photo}" placeholder="photo category" oninput="updateField(this)" />
+            <input type="text" data-field="photo" data-idx="${h._idx}" value="${fPhoto}" placeholder="photo category" oninput="updateField(this)" />
           </div>
           <div class="field-group full">
-            <label>AllTrails URL (paste from AllTrails)</label>
-            <input type="url" data-field="at" data-idx="${h._idx}" value="${h.at}" placeholder="https://www.alltrails.com/trail/…" oninput="updateField(this)" />
+            <label>AllTrails URL</label>
+            <input type="url" data-field="at" data-idx="${h._idx}" value="${fAt || ''}" placeholder="https://www.alltrails.com/trail/…" oninput="updateField(this)" />
           </div>
         </div>`;
 
@@ -785,89 +871,3 @@ function applyFilter() {
     }
   });
 
-  document.getElementById('filter-count').textContent =
-    `Showing ${visible} hike${visible !== 1 ? 's' : ''}${hidden ? ` · ${hidden} older hike${hidden !== 1 ? 's' : ''} hidden` : ''}`;
-
-  updateSelCount();
-}
-
-// ── SELECT ────────────────────────────────────────────────────────────────
-function onCheck(cb) {
-  const card = cb.closest('.hike-card');
-  if (cb.checked) card.classList.add('selected');
-  else card.classList.remove('selected');
-  updateSelCount();
-}
-
-function toggleSelectAll() {
-  const checked = document.getElementById('select-all').checked;
-  document.querySelectorAll('.hike-card:not(.filtered-out) .hike-check').forEach(cb => {
-    cb.checked = checked;
-    cb.closest('.hike-card').classList.toggle('selected', checked);
-  });
-  updateSelCount();
-}
-
-function updateSelCount() {
-  const n = document.querySelectorAll('.hike-card:not(.filtered-out) .hike-check:checked').length;
-  document.getElementById('sel-count-label').textContent = `${n} hike${n !== 1 ? 's' : ''} selected`;
-  const bar = document.getElementById('action-bar');
-  bar.style.display = n > 0 ? 'flex' : 'none';
-}
-
-// ── GENERATE SNIPPET ──────────────────────────────────────────────────────
-function generateSnippet() {
-  const checked = Array.from(document.querySelectorAll('.hike-card:not(.filtered-out) .hike-check:checked'));
-  const idxs = checked.map(cb => parseInt(cb.dataset.idx));
-  const selected = parsedHikes.filter(h => idxs.includes(h._idx));
-
-  const newHikes = selected.filter(h => !h._dupe);
-  const dupeHikes = selected.filter(h => h._dupe);
-  const dateStr = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-
-  let snippet = '';
-
-  // New entries to add
-  if (newHikes.length > 0) {
-    const lines = newHikes.map(h => {
-      const atVal = h.at ? `"${h.at}"` : 'null';
-      return `  {id:"${h.id}",name:"${h.name}",loc:"${h.loc}",lat:${h.lat},lng:${h.lng},cat:"${h.cat}",geo:"${h.geo}",diff:"${h.diff}",elev:${h.elev},miles:${h.miles},photo:"${h.photo}",at:${atVal}}`;
-    });
-    snippet += `// ── NEW ENTRIES — paste before the closing ] in var hikes=[…] (${dateStr})\n`;
-    snippet += lines.join(',\n') + ',\n';
-  }
-
-  // Repeat count updates
-  if (dupeHikes.length > 0) {
-    snippet += `\n// ── REPEAT HIKES — find each entry in var hikes=[…] and add/increment the times field\n`;
-    dupeHikes.forEach(h => {
-      const ex = h._dupe.existing;
-      const newTimes = (ex.times || 1) + 1;
-      snippet += `//   id:"${ex.id}" → change to: times:${newTimes}  (or add ,times:${newTimes} if not present)\n`;
-      snippet += `//   Last hiked: ${h.dateStr || 'unknown date'}\n`;
-    });
-    snippet += `\n// Example — find this line in your hikes array:\n`;
-    if (dupeHikes[0]) {
-      const ex = dupeHikes[0]._dupe.existing;
-      snippet += `//   {id:"${ex.id}",name:"${ex.name}",…}\n`;
-      snippet += `// And change/add:  times:${(ex.times||1)+1}\n`;
-    }
-  }
-
-  document.getElementById('output-code').textContent = snippet.trim();
-  document.getElementById('output-section').style.display = 'block';
-  document.getElementById('output-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function copySnippet() {
-  const text = document.getElementById('output-code').textContent;
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = document.getElementById('copy-btn');
-    btn.textContent = '✓ Copied!';
-    btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = 'Copy to clipboard'; btn.classList.remove('copied'); }, 2500);
-  });
-}
-</script>
-</body>
-</html>
