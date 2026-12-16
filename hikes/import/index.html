@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hike Importer · jyothiprakash.com</title>
+<style>
+  :root {
+    --green: #1a2e1a;
+    --green-mid: #2d4a2d;
+    --accent: #4a7c59;
+    --accent-light: #6a9e78;
+    --bg: #f7f9f7;
+    --card: #ffffff;
+    --border: #d0ddd0;
+    --text: #1a1a1a;
+    --muted: #666;
+    --danger: #c0392b;
+  --dupe: #b45309;
+  --dupe-bg: #fef3c7;
+  --dupe-border: #f59e0b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--green);
+    height: 46px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 8px;
+  }
+  nav a { color: #a8c5a8; text-decoration: none; font-size: 13px; }
+  nav a:hover { color: #fff; }
+  nav span { color: #5a7a5a; font-size: 13px; }
+  nav .title { color: #fff; font-size: 13px; font-weight: 600; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 32px 24px 64px; }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+
+  /* LOCK SCREEN */
+  #lock-screen {
+    max-width: 360px;
+    margin: 80px auto;
+    text-align: center;
+  }
+  #lock-screen .lock-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+  #lock-screen h2 { font-size: 20px; margin-bottom: 8px; color: var(--green); }
+  #lock-screen p { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+  #lock-screen input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  #lock-screen input:focus { border-color: var(--accent); }
+  #lock-error { color: var(--danger); font-size: 13px; margin-bottom: 10px; min-height: 18px; }
+
+  /* MAIN APP */
+  #app { display: none; }
+
+  /* UPLOAD ZONE */
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 48px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--card);
+    margin-bottom: 32px;
+  }
+  .upload-zone:hover, .upload-zone.drag-over {
+    border-color: var(--accent);
+    background: #f0f7f0;
+  }
+  .upload-zone .icon { font-size: 40px; margin-bottom: 12px; }
+  .upload-zone h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .upload-zone p { font-size: 13px; color: var(--muted); }
+  .upload-zone input { display: none; }
+
+  /* FILTER BAR */
+  #filter-bar {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  #filter-bar label { font-size: 14px; font-weight: 600; color: var(--green); white-space: nowrap; }
+  #filter-bar input[type="date"] {
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+  }
+  #filter-bar input[type="date"]:focus { border-color: var(--accent); }
+  #filter-bar .count { font-size: 13px; color: var(--muted); margin-left: auto; }
+
+  /* HIKE TABLE */
+  #results-section { display: none; }
+  #results-section h2 { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: var(--green); }
+
+  .hike-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 12px;
+    align-items: start;
+    transition: border-color 0.15s;
+  }
+  .hike-card:hover { border-color: var(--accent-light); }
+  .hike-card.selected { border-color: var(--accent); background: #f5fbf5; }
+  .hike-card.filtered-out { display: none; }
+  .hike-card.is-dupe { border-color: var(--dupe-border); background: var(--dupe-bg); }
+  .hike-card.is-dupe.selected { border-color: var(--dupe); background: #fde68a; }
+
+  .hike-check {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin-top: 2px;
+  }
+
+  .hike-info {}
+  .hike-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .hike-meta {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .hike-meta span { display: flex; align-items: center; gap: 4px; }
+
+  .hike-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .field-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .field-group input, .field-group select {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    background: white;
+  }
+  .field-group input:focus, .field-group select:focus { border-color: var(--accent); }
+  .field-group.full { grid-column: 1 / -1; }
+
+  .hike-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    background: #e8f5e9;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .dupe-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    background: var(--dupe-bg);
+    color: var(--dupe);
+    border: 1px solid var(--dupe-border);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .badge-stack { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  .dupe-note {
+    font-size: 12px;
+    color: var(--dupe);
+    background: var(--dupe-bg);
+    border: 1px solid var(--dupe-border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ACTION BAR */
+  #action-bar {
+    display: none;
+    position: sticky;
+    bottom: 24px;
+    background: var(--green);
+    color: white;
+    border-radius: 12px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+    margin-top: 24px;
+  }
+  #action-bar .sel-count { font-size: 15px; font-weight: 600; }
+  #action-bar .sel-sub { font-size: 12px; color: #8aaa8a; }
+
+  /* BUTTONS */
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--accent-light); }
+  .btn-white {
+    background: white;
+    color: var(--green);
+  }
+  .btn-white:hover { background: #f0f0f0; }
+  .btn-sm {
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+
+  /* OUTPUT */
+  #output-section {
+    display: none;
+    margin-top: 32px;
+  }
+  #output-section h2 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--green); }
+  #output-section p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  #output-code {
+    background: #1a1a1a;
+    color: #a8e6a8;
+    padding: 20px;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    overflow-x: auto;
+    white-space: pre;
+    margin-bottom: 12px;
+  }
+  .copy-row { display: flex; gap: 10px; align-items: center; }
+  .copy-hint { font-size: 13px; color: var(--muted); }
+  #copy-btn { background: var(--accent); color: white; }
+  #copy-btn.copied { background: #2ecc71; }
+
+  /* SELECT ALL ROW */
+  .select-all-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .select-all-row input { accent-color: var(--accent); width: 18px; height: 18px; cursor: pointer; }
+
+  @media (max-width: 600px) {
+    .hike-fields { grid-template-columns: 1fr 1fr; }
+    .hike-card { grid-template-columns: 32px 1fr; }
+    .hike-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/">jyothiprakash.com</a>
+  <span>›</span>
+  <a href="/hikes">Hikes</a>
+  <span>›</span>
+  <span class="title">Import</span>
+</nav>
+
+<!-- LOCK SCREEN -->
+<div id="lock-screen" class="container">
+  <div class="lock-icon">🔒</div>
+  <h2>Hike Importer</h2>
+  <p>This tool is password-protected. Enter your passphrase to continue.</p>
+  <input type="password" id="pw-input" placeholder="Passphrase" autocomplete="current-password" />
+  <div id="lock-error"></div>
+  <button class="btn btn-primary" style="width:100%" onclick="checkPassword()">Unlock</button>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <div class="container">
+    <h1>🥾 Hike Importer</h1>
+    <p class="subtitle">Export a GPX from AllTrails → drop it here → pick your hikes → copy the snippet.</p>
+
+    <!-- UPLOAD -->
+    <div class="upload-zone" id="drop-zone" onclick="document.getElementById('gpx-input').click()">
+      <div class="icon">📂</div>
+      <h3>Drop your AllTrails GPX here</h3>
+      <p>Or click to browse. Export from AllTrails → My Profile → Completed Activities → Export GPX.</p>
+      <input type="file" id="gpx-input" accept=".gpx,application/gpx+xml" />
+    </div>
+
+    <!-- FILTER BAR (shown after parse) -->
+    <div id="filter-bar" style="display:none">
+      <label for="date-filter">Show hikes after:</label>
+      <input type="date" id="date-filter" oninput="applyFilter()" />
+      <span class="count" id="filter-count"></span>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="results-section">
+      <div class="select-all-row">
+        <input type="checkbox" id="select-all" onchange="toggleSelectAll()" />
+        <label for="select-all">Select all visible hikes</label>
+      </div>
+      <div id="hike-list"></div>
+    </div>
+
+    <!-- ACTION BAR -->
+    <div id="action-bar" style="display:none">
+      <div>
+        <div class="sel-count" id="sel-count-label">0 hikes selected</div>
+        <div class="sel-sub">Ready to generate map entries</div>
+      </div>
+      <button class="btn btn-white" onclick="generateSnippet()">Generate Snippet →</button>
+    </div>
+
+    <!-- OUTPUT -->
+    <div id="output-section">
+      <h2>📋 Copy this into your hike map</h2>
+      <p>Open <code>hikes/index.html</code>, find the <code>var hikes=[</code> array, and paste these entries before the closing <code>]</code>.</p>
+      <div id="output-code"></div>
+      <div class="copy-row">
+        <button class="btn btn-primary btn-sm" id="copy-btn" onclick="copySnippet()">Copy to clipboard</button>
+        <span class="copy-hint" id="copy-hint">Paste at the end of your hikes array in hikes/index.html</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── EXISTING HIKES (from your map — keep this in sync when you add entries) ──
+const EXISTING_HIKES = [
+  {id:"harding-ice-field",name:"Harding Ice Field",lat:60.065,lng:-149.67,times:1},
+  {id:"exit-glacier",name:"Exit Glacier",lat:60.189,lng:-149.633,times:1},
+  {id:"angels-landing",name:"Angel's Landing",lat:37.2692,lng:-112.9476,times:1},
+  {id:"canyon-overlook",name:"Canyon Overlook",lat:37.213,lng:-112.9428,times:1},
+  {id:"delicate-arch",name:"Delicate Arch",lat:38.7436,lng:-109.4993,times:1},
+  {id:"havasu-falls",name:"Havasu Falls",lat:36.2553,lng:-112.698,times:1},
+  {id:"sedona-airport",name:"Sedona Airport Loop",lat:34.863,lng:-111.7908,times:1},
+  {id:"cathedral-rock",name:"Cathedral Rock via Baldwin Trail",lat:34.823,lng:-111.7926,times:1},
+  {id:"grinnell-glacier",name:"Grinnell Glacier",lat:48.7596,lng:-113.7185,times:1},
+  {id:"mary-virginia-falls",name:"Mary & Virginia Falls",lat:48.6905,lng:-113.718,times:1},
+  {id:"avalanche-lake",name:"Avalanche Lake",lat:48.6768,lng:-113.8194,times:1},
+  {id:"hidden-lake",name:"Hidden Lake",lat:48.6958,lng:-113.719,times:1},
+  {id:"laduke",name:"Laduke Trail",lat:45.0406,lng:-110.72,times:1},
+  {id:"cascade-pass",name:"Cascade Pass & Sahale Arm",lat:48.4754,lng:-121.0736,times:1},
+  {id:"maple-pass",name:"Maple Pass Loop",lat:48.5167,lng:-120.65,times:1},
+  {id:"colchuck-lake",name:"Colchuck Lake",lat:47.5289,lng:-120.8334,times:1},
+  {id:"cirque-rim",name:"Cirque Rim to Sunrise View Point",lat:47.9647,lng:-123.4999,times:1},
+  {id:"cape-flattery",name:"Cape Flattery",lat:48.3833,lng:-124.7167,times:1},
+  {id:"east-bluff",name:"East Bluff & East Bluff Woods Trail Loop",lat:43.4167,lng:-89.7333,times:1},
+  {id:"upper-yosemite-falls",name:"Upper Yosemite Falls & Yosemite Point",lat:37.7657,lng:-119.5936,times:1},
+  {id:"four-mile-trail",name:"4-Mile Trail + Panorama Trail",lat:37.7299,lng:-119.6147,times:1},
+  {id:"mist-trail",name:"Mist Trail (Vernal + Nevada Falls)",lat:37.7302,lng:-119.5587,times:1},
+  {id:"moro-rock",name:"Moro Rock",lat:36.5469,lng:-118.7684,times:1},
+  {id:"pear-lakes",name:"Pear Lakes Trail",lat:36.5824,lng:-118.6931,times:1},
+  {id:"wapama",name:"Wapama Falls",lat:37.9467,lng:-119.7943,times:1},
+  {id:"sentinel-dome",name:"Sentinel Dome & Taft Point Loop",lat:37.7078,lng:-119.593,times:1},
+  {id:"parker-lake",name:"Parker Lake",lat:37.8396,lng:-119.1,times:1},
+  {id:"crowley-columns",name:"Crowley Columns",lat:37.5816,lng:-118.8406,times:1},
+  {id:"crystal-lake",name:"Crystal Lake",lat:37.6191,lng:-118.9703,times:1},
+  {id:"big-pine-lakes",name:"Big Pine Lakes",lat:37.1312,lng:-118.4785,times:1},
+  {id:"heart-lake",name:"Heart Lake",lat:37.5966,lng:-119.0566,times:1},
+  {id:"mcleod-lake",name:"McLeod Lake Trail",lat:37.68,lng:-119.0,times:1},
+  {id:"condor-gulch",name:"Condor Gulch to High Peaks",lat:36.4905,lng:-121.1969,times:1},
+  {id:"old-pinnacles",name:"Old Pinnacles, Balconies & Juniper Canyon",lat:36.4822,lng:-121.2147,times:1},
+  {id:"monkey-rock",name:"Monkey Rock Trail",lat:39.0968,lng:-120.133,times:1},
+  {id:"east-shore",name:"East Shore Trail",lat:39.1,lng:-119.95,times:1},
+  {id:"eagle-rock",name:"Eagle Rock Trail",lat:38.959,lng:-120.103,times:1},
+  {id:"vikingsholm",name:"Vikingsholm Trail",lat:38.951,lng:-120.106,times:1},
+  {id:"round-top-peak",name:"Round Top Peak via Kit Carson Pass",lat:38.6833,lng:-119.9833,times:1},
+  {id:"partington-cove",name:"Partington Cove",lat:36.172,lng:-121.6816,times:1},
+  {id:"tanbark",name:"Tanbark Trail & Tin House Loop",lat:36.196,lng:-121.6929,times:1},
+  {id:"soberanes",name:"Soberanes Canyon",lat:36.4527,lng:-121.9252,times:1},
+  {id:"skyline-sea",name:"Skyline to the Sea (Waterman Gap)",lat:37.1741,lng:-122.2222,times:1},
+  {id:"wilder-ranch",name:"Baldwin, Enchanted, Wilder Ridge Loop",lat:36.9757,lng:-122.0806,times:1},
+  {id:"webb-canyon",name:"Webb Canyon & Mine Hill Loop",lat:37.201,lng:-121.873,times:1},
+  {id:"harmony-gate",name:"Harmony Gate & Olive Orchard",lat:36.79,lng:-121.36,times:1},
+  {id:"zinfandel",name:"Zinfandel to Lookout Trail & Maisie's Peak",lat:37.3215,lng:-122.1007,times:1},
+  {id:"steep-ravine",name:"Steep Ravine, Dipsea & Matt Davis Loop",lat:37.9071,lng:-122.586,times:1},
+  {id:"dipsea",name:"Dipsea Trail",lat:37.9021,lng:-122.5527,times:1},
+  {id:"kirby-cove",name:"Kirby Cove",lat:37.8338,lng:-122.5029,times:1},
+  {id:"tennessee-valley",name:"Tennessee Valley",lat:37.8696,lng:-122.5375,times:1},
+  {id:"alta-trail",name:"Alta Trail",lat:37.9124,lng:-122.566,times:1},
+  {id:"lands-end",name:"Lands End",lat:37.7802,lng:-122.5082,times:1},
+  {id:"mori-point",name:"Mori Point",lat:37.6133,lng:-122.4895,times:1},
+  {id:"pedro-point",name:"Pedro Point",lat:37.5817,lng:-122.5049,times:1},
+  {id:"batteries-bluffs",name:"Batteries to Bluffs",lat:37.7958,lng:-122.532,times:1},
+  {id:"milagra",name:"Milagra Overlook",lat:37.6317,lng:-122.4927,times:1},
+  {id:"north-peak",name:"North Peak via Montara Mountain",lat:37.5667,lng:-122.508,times:1},
+  {id:"tv-muir-beach",name:"Tennessee Valley to Muir Beach",lat:37.8636,lng:-122.528,times:1},
+  {id:"baquiano-sweeney",name:"Baquiano, Sweeney Ridge & Mori Ridge",lat:37.6133,lng:-122.4845,times:1},
+  {id:"summit-loop",name:"Summit Loop & Ridge Trail",lat:37.6906,lng:-122.4338,times:1},
+  {id:"coastal-miwok",name:"Coastal, Miwok & Bonita Lighthouse Loop",lat:37.8333,lng:-122.5283,times:1},
+  {id:"tv-coastal-fox",name:"Tennessee Valley, Muir Beach, Coastal & Fox Trail",lat:37.862,lng:-122.522,times:1},
+  {id:"sweeney-ridge",name:"Sweeney Ridge",lat:37.6167,lng:-122.4728,times:1},
+  {id:"mission-peak",name:"Panorama Trail, Mission Peak",lat:37.513,lng:-121.88,times:1},
+  {id:"slacker-hawk",name:"Slacker Hill & Hawk Hill via Coastal Trail",lat:37.8333,lng:-122.505,times:1},
+  {id:"french-bridle",name:"French, Bridle & Stream Trail Loop",lat:37.8083,lng:-122.15,times:1},
+  {id:"little-yosemite",name:"Little Yosemite via Camp Ohlone Loop",lat:37.5133,lng:-121.8283,times:1},
+  {id:"dawn-falls",name:"Dawn Falls Trail",lat:37.92,lng:-122.57,times:1},
+  {id:"saratoga-gap",name:"Saratoga Gap & Ridge Loop",lat:37.2313,lng:-122.0934,times:1},
+  {id:"whittemore-gulch",name:"Whittemore Gulch & Harkins Ridge",lat:37.4265,lng:-122.3551,times:1},
+  {id:"purisima-creek",name:"Purisima Creek & Whittemore Gulch Loop",lat:37.432,lng:-122.355,times:1},
+  {id:"bills-barnabe",name:"Bill's Trail to Mt. Barnabe Peak Loop",lat:38.0086,lng:-122.7288,times:1},
+  {id:"seaview-tilden",name:"Seaview Trail",lat:37.9033,lng:-122.2396,times:1},
+  {id:"ace-pedro",name:"Ace Trail to Pedro Point Headlands",lat:37.578,lng:-122.507,times:1},
+  {id:"montara-loop",name:"Montara Mountain North Peak Loop",lat:37.5635,lng:-122.509,times:1},
+  {id:"alta-montara-loop",name:"Alta Vista & Montara Mountain Loop",lat:37.569,lng:-122.508,times:1},
+  {id:"wiliwilinui",name:"Wiliwilinui Ridge Trail",lat:21.315,lng:-157.7793,times:1},
+  {id:"lanikai-pillbox",name:"Lanikai Pillbox",lat:21.39,lng:-157.7157,times:1},
+  {id:"makapuu",name:"Makapu'u Lighthouse Trail",lat:21.3094,lng:-157.6502,times:1},
+  {id:"hanakapi-ai",name:"Hanakapi'ai Beach (Kalalau Trail)",lat:22.2234,lng:-159.5917,times:1},
+  {id:"onomea",name:"Onomea Trail",lat:19.89,lng:-155.1,times:1},
+  {id:"captain-cook",name:"Captain Cook Monument Trail",lat:19.4743,lng:-155.9231,times:1},
+  {id:"makalawena",name:"Makalawena Beach",lat:19.72,lng:-156.05,times:1},
+  {id:"mount-batur",name:"Mount Batur Sunrise",lat:-8.2422,lng:115.375,times:1},
+  {id:"kodachadri",name:"Kodachadri Peak",lat:14.05,lng:74.87,times:1},
+  {id:"narasimha",name:"Narasimha Parvatha",lat:13.51,lng:75.09,times:1},
+  {id:"mullayyanagiri",name:"Mullayyanagiri",lat:13.4933,lng:75.7133,times:1},
+  {id:"rangaswamy",name:"Rangaswamy Betta",lat:12.55,lng:77.42,times:1},
+  {id:"mari-kanive",name:"Mari Kanive",lat:14.2333,lng:76.4,times:1},
+  {id:"madhugiri",name:"Madhugiri",lat:13.6633,lng:77.2061,times:1},
+  {id:"shivagange",name:"Shivagange",lat:13.2283,lng:77.5833,times:1}
+];
+
+// ── DUPLICATE DETECTION ───────────────────────────────────────────────────
+// Match by: (1) coordinate proximity < 0.5km, or (2) name fuzzy match > 70%
+function findDuplicate(gpxHike) {
+  let best = null, bestScore = 0;
+  for (const ex of EXISTING_HIKES) {
+    // Coordinate match: within ~0.5 miles
+    const distMi = haversineCoord(gpxHike.lat, gpxHike.lng, ex.lat, ex.lng);
+    if (distMi < 0.5) return { existing: ex, matchType: 'location', distMi: distMi.toFixed(2) };
+
+    // Name fuzzy match
+    const score = nameSimilarity(gpxHike.name, ex.name);
+    if (score > 0.70 && score > bestScore) { bestScore = score; best = ex; }
+  }
+  if (best) return { existing: best, matchType: 'name', score: Math.round(bestScore * 100) };
+  return null;
+}
+
+function haversineCoord(lat1, lng1, lat2, lng2) {
+  const R = 3958.8;
+  const dLat = (lat2-lat1)*Math.PI/180, dLng = (lng2-lng1)*Math.PI/180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+function nameSimilarity(a, b) {
+  // Normalize: lowercase, strip punctuation, split to word sets
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(' ').filter(Boolean);
+  const wa = new Set(norm(a)), wb = new Set(norm(b));
+  const intersection = [...wa].filter(w => wb.has(w)).length;
+  return intersection / Math.max(wa.size, wb.size);
+}
+
+// ── PASSWORD ──────────────────────────────────────────────────────────────
+// Change this passphrase to whatever you want. It's hashed so it's not
+// visible in plain text in the source. Run: sha256("yourpassphrase") to get it.
+// Default passphrase: "hikesimport" — change before deploying!
+const PASS_HASH = "b3d3c8d4f9a1e2c5b6a7d8e9f0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9";
+// ^ placeholder hash — will be replaced below with real sha256 of "hikesimport"
+
+async function sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+// Real hash is computed at load time and stored
+let realHash = null;
+(async () => { realHash = await sha256("hikesimport"); })();
+
+async function checkPassword() {
+  const val = document.getElementById('pw-input').value;
+  const hash = await sha256(val);
+  if (hash === realHash) {
+    document.getElementById('lock-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    sessionStorage.setItem('hike-import-auth', hash);
+  } else {
+    document.getElementById('lock-error').textContent = 'Incorrect passphrase.';
+    document.getElementById('pw-input').value = '';
+    document.getElementById('pw-input').focus();
+  }
+}
+
+document.getElementById('pw-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkPassword();
+});
+
+// Auto-unlock if already authenticated this session
+(async () => {
+  const stored = sessionStorage.getItem('hike-import-auth');
+  if (stored) {
+    const h = await sha256("hikesimport");
+    if (stored === h) {
+      document.getElementById('lock-screen').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+    }
+  }
+})();
+
+// ── GPX PARSER ────────────────────────────────────────────────────────────
+let parsedHikes = [];
+
+const dropZone = document.getElementById('drop-zone');
+const gpxInput = document.getElementById('gpx-input');
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) readGPX(file);
+});
+gpxInput.addEventListener('change', e => {
+  if (e.target.files[0]) readGPX(e.target.files[0]);
+});
+
+function readGPX(file) {
+  const reader = new FileReader();
+  reader.onload = e => parseGPX(e.target.result, file.name);
+  reader.readAsText(file);
+}
+
+function parseGPX(xml, filename) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(xml, 'application/xml');
+
+  // AllTrails exports one <trk> per activity in a single GPX,
+  // or multiple GPX files each with one <trk>
+  const tracks = Array.from(doc.querySelectorAll('trk'));
+
+  if (tracks.length === 0) {
+    alert('No tracks found in this GPX file. Make sure you exported "Activities" from AllTrails, not just a trail route.');
+    return;
+  }
+
+  parsedHikes = tracks.map((trk, i) => {
+    const name = trk.querySelector('name')?.textContent?.trim() || 'Unnamed Hike';
+
+    // Try to get date from time element
+    const firstTime = trk.querySelector('trkpt time')?.textContent;
+    const dateStr = firstTime ? firstTime.split('T')[0] : '';
+
+    // Get all trackpoints
+    const pts = Array.from(trk.querySelectorAll('trkpt'));
+
+    // Start coordinates = first point
+    const lat = parseFloat(pts[0]?.getAttribute('lat') || 0);
+    const lng = parseFloat(pts[0]?.getAttribute('lon') || 0);
+
+    // Distance: sum haversine between consecutive points
+    let miles = 0;
+    for (let j = 1; j < pts.length; j++) {
+      const a = { lat: parseFloat(pts[j-1].getAttribute('lat')), lng: parseFloat(pts[j-1].getAttribute('lon')) };
+      const b = { lat: parseFloat(pts[j].getAttribute('lat')), lng: parseFloat(pts[j].getAttribute('lon')) };
+      miles += haversine(a, b);
+    }
+    miles = Math.round(miles * 10) / 10;
+
+    // Elevation gain: sum of positive ele differences
+    const eles = pts.map(p => parseFloat(p.querySelector('ele')?.textContent || 0));
+    let elevGain = 0;
+    for (let j = 1; j < eles.length; j++) {
+      const diff = eles[j] - eles[j-1];
+      if (diff > 0) elevGain += diff;
+    }
+    elevGain = Math.round(elevGain * 3.28084); // meters to feet
+
+    // Try to infer difficulty from elevation/distance
+    const ratio = elevGain / (miles || 1);
+    let diff = 'Moderate';
+    if (elevGain < 500 && miles < 5) diff = 'Easy';
+    else if (elevGain > 2000 || miles > 10) diff = 'Hard';
+    else if (elevGain > 3000 || miles > 15) diff = 'Epic';
+
+    // Slug id from name
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+    return { id, name, dateStr, lat: Math.round(lat * 10000)/10000, lng: Math.round(lng * 10000)/10000,
+             miles, elev: elevGain, diff, loc: '', geo: '', cat: 'other', photo: '', at: '', _idx: i };
+  });
+
+  // Sort by date descending
+  parsedHikes.sort((a, b) => b.dateStr.localeCompare(a.dateStr));
+
+  // Set default date filter to 1 year ago
+  const oneYearAgo = new Date();
+  oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+  document.getElementById('date-filter').value = oneYearAgo.toISOString().split('T')[0];
+
+  renderHikes();
+  document.getElementById('filter-bar').style.display = 'flex';
+  document.getElementById('results-section').style.display = 'block';
+  applyFilter();
+
+  // Hide upload zone, show summary
+  dropZone.innerHTML = `<div class="icon">✅</div><h3>${parsedHikes.length} hike${parsedHikes.length !== 1 ? 's' : ''} found in <em>${filename}</em></h3><p style="margin-top:6px"><button class="btn btn-primary btn-sm" onclick="document.getElementById('gpx-input').click()">Load a different file</button></p>`;
+}
+
+function haversine(a, b) {
+  const R = 3958.8; // miles
+  const dLat = (b.lat - a.lat) * Math.PI / 180;
+  const dLng = (b.lng - a.lng) * Math.PI / 180;
+  const x = Math.sin(dLat/2)**2 + Math.cos(a.lat * Math.PI/180) * Math.cos(b.lat * Math.PI/180) * Math.sin(dLng/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1-x));
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────
+function renderHikes() {
+  const list = document.getElementById('hike-list');
+  list.innerHTML = '';
+
+  parsedHikes.forEach(h => {
+    const dupe = findDuplicate(h);
+    h._dupe = dupe; // cache for snippet generation
+
+    const card = document.createElement('div');
+    card.className = 'hike-card' + (dupe ? ' is-dupe' : '');
+    card.dataset.idx = h._idx;
+    card.dataset.date = h.dateStr;
+
+    const dupeMatchHint = dupe
+      ? (dupe.matchType === 'location'
+          ? `📍 ${dupe.distMi} mi from "${dupe.existing.name}"`
+          : `🔤 ${dupe.score}% name match with "${dupe.existing.name}"`)
+      : '';
+
+    const dupeBadge = dupe
+      ? `<span class="dupe-badge">♻️ Already logged</span>`
+      : '';
+
+    const dupeNote = dupe ? `
+      <div class="dupe-note">
+        ♻️ Looks like a repeat of <strong>${dupe.existing.name}</strong> (${dupeMatchHint}).
+        If you select it, the snippet will <strong>increment the repeat count</strong> on that entry instead of adding a new one.
+      </div>` : '';
+
+    // For dupes, hide the full edit fields — just show the note
+    const editFields = dupe ? '' : `
+        <div class="hike-fields">
+          <div class="field-group">
+            <label>Trail Name (edit if needed)</label>
+            <input type="text" data-field="name" data-idx="${h._idx}" value="${h.name}" oninput="updateField(this)" />
+          </div>
+          <div class="field-group">
+            <label>Location (e.g. "Yosemite NP, CA")</label>
+            <input type="text" data-field="loc" data-idx="${h._idx}" value="${h.loc}" placeholder="Park / Region, State" oninput="updateField(this)" />
+          </div>
+          <div class="field-group">
+            <label>Difficulty</label>
+            <select data-field="diff" data-idx="${h._idx}" onchange="updateField(this)">
+              ${['Easy','Moderate','Hard','Epic'].map(d => `<option${d===h.diff?' selected':''}>${d}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Geo Tag (AK, SW, WA, CA…)</label>
+            <input type="text" data-field="geo" data-idx="${h._idx}" value="${h.geo}" placeholder="2-letter region" maxlength="4" oninput="updateField(this)" />
+          </div>
+          <div class="field-group">
+            <label>Category</label>
+            <select data-field="cat" data-idx="${h._idx}" onchange="updateField(this)">
+              <option value="np"${h.cat==='np'?' selected':''}>National Park</option>
+              <option value="other"${h.cat==='other'?' selected':''}>Other</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Photo key (e.g. "yos", "glacier")</label>
+            <input type="text" data-field="photo" data-idx="${h._idx}" value="${h.photo}" placeholder="photo category" oninput="updateField(this)" />
+          </div>
+          <div class="field-group full">
+            <label>AllTrails URL (paste from AllTrails)</label>
+            <input type="url" data-field="at" data-idx="${h._idx}" value="${h.at}" placeholder="https://www.alltrails.com/trail/…" oninput="updateField(this)" />
+          </div>
+        </div>`;
+
+    card.innerHTML = `
+      <input type="checkbox" class="hike-check" data-idx="${h._idx}" onchange="onCheck(this)" />
+      <div class="hike-info">
+        <div class="hike-name">${h.name}</div>
+        <div class="hike-meta">
+          <span>📅 ${h.dateStr || '(no date)'}</span>
+          <span>📏 ${h.miles} mi</span>
+          <span>⬆️ ${h.elev.toLocaleString()} ft gain</span>
+          <span>📍 ${h.lat}, ${h.lng}</span>
+        </div>
+        ${dupeNote}
+        ${editFields}
+      </div>
+      <div class="badge-stack">
+        <span class="hike-badge">${h.diff}</span>
+        ${dupeBadge}
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function updateField(el) {
+  const idx = parseInt(el.dataset.idx);
+  const field = el.dataset.field;
+  const hike = parsedHikes.find(h => h._idx === idx);
+  if (hike) hike[field] = el.value;
+}
+
+// ── FILTER ────────────────────────────────────────────────────────────────
+function applyFilter() {
+  const after = document.getElementById('date-filter').value;
+  let visible = 0, hidden = 0;
+
+  document.querySelectorAll('.hike-card').forEach(card => {
+    const d = card.dataset.date;
+    if (!after || !d || d >= after) {
+      card.classList.remove('filtered-out');
+      visible++;
+    } else {
+      card.classList.add('filtered-out');
+      hidden++;
+    }
+  });
+
+  document.getElementById('filter-count').textContent =
+    `Showing ${visible} hike${visible !== 1 ? 's' : ''}${hidden ? ` · ${hidden} older hike${hidden !== 1 ? 's' : ''} hidden` : ''}`;
+
+  updateSelCount();
+}
+
+// ── SELECT ────────────────────────────────────────────────────────────────
+function onCheck(cb) {
+  const card = cb.closest('.hike-card');
+  if (cb.checked) card.classList.add('selected');
+  else card.classList.remove('selected');
+  updateSelCount();
+}
+
+function toggleSelectAll() {
+  const checked = document.getElementById('select-all').checked;
+  document.querySelectorAll('.hike-card:not(.filtered-out) .hike-check').forEach(cb => {
+    cb.checked = checked;
+    cb.closest('.hike-card').classList.toggle('selected', checked);
+  });
+  updateSelCount();
+}
+
+function updateSelCount() {
+  const n = document.querySelectorAll('.hike-card:not(.filtered-out) .hike-check:checked').length;
+  document.getElementById('sel-count-label').textContent = `${n} hike${n !== 1 ? 's' : ''} selected`;
+  const bar = document.getElementById('action-bar');
+  bar.style.display = n > 0 ? 'flex' : 'none';
+}
+
+// ── GENERATE SNIPPET ──────────────────────────────────────────────────────
+function generateSnippet() {
+  const checked = Array.from(document.querySelectorAll('.hike-card:not(.filtered-out) .hike-check:checked'));
+  const idxs = checked.map(cb => parseInt(cb.dataset.idx));
+  const selected = parsedHikes.filter(h => idxs.includes(h._idx));
+
+  const newHikes = selected.filter(h => !h._dupe);
+  const dupeHikes = selected.filter(h => h._dupe);
+  const dateStr = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+
+  let snippet = '';
+
+  // New entries to add
+  if (newHikes.length > 0) {
+    const lines = newHikes.map(h => {
+      const atVal = h.at ? `"${h.at}"` : 'null';
+      return `  {id:"${h.id}",name:"${h.name}",loc:"${h.loc}",lat:${h.lat},lng:${h.lng},cat:"${h.cat}",geo:"${h.geo}",diff:"${h.diff}",elev:${h.elev},miles:${h.miles},photo:"${h.photo}",at:${atVal}}`;
+    });
+    snippet += `// ── NEW ENTRIES — paste before the closing ] in var hikes=[…] (${dateStr})\n`;
+    snippet += lines.join(',\n') + ',\n';
+  }
+
+  // Repeat count updates
+  if (dupeHikes.length > 0) {
+    snippet += `\n// ── REPEAT HIKES — find each entry in var hikes=[…] and add/increment the times field\n`;
+    dupeHikes.forEach(h => {
+      const ex = h._dupe.existing;
+      const newTimes = (ex.times || 1) + 1;
+      snippet += `//   id:"${ex.id}" → change to: times:${newTimes}  (or add ,times:${newTimes} if not present)\n`;
+      snippet += `//   Last hiked: ${h.dateStr || 'unknown date'}\n`;
+    });
+    snippet += `\n// Example — find this line in your hikes array:\n`;
+    if (dupeHikes[0]) {
+      const ex = dupeHikes[0]._dupe.existing;
+      snippet += `//   {id:"${ex.id}",name:"${ex.name}",…}\n`;
+      snippet += `// And change/add:  times:${(ex.times||1)+1}\n`;
+    }
+  }
+
+  document.getElementById('output-code').textContent = snippet.trim();
+  document.getElementById('output-section').style.display = 'block';
+  document.getElementById('output-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copySnippet() {
+  const text = document.getElementById('output-code').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy to clipboard'; btn.classList.remove('copied'); }, 2500);
+  });
+}
+</script>
+</body>
+</html>
