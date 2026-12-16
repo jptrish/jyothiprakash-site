@@ -597,14 +597,12 @@ async function sha256(str) {
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
 }
 
-// Real hash is computed at load time and stored
-let realHash = null;
-(async () => { realHash = await sha256("hikesimport"); })();
+const CORRECT_PASS = "hikesimport"; // change this to set a new passphrase
 
 async function checkPassword() {
   const val = document.getElementById('pw-input').value;
   const hash = await sha256(val);
-  if (hash === realHash) {
+  if (hash === await sha256(CORRECT_PASS)) {
     document.getElementById('lock-screen').style.display = 'none';
     document.getElementById('app').style.display = 'block';
     sessionStorage.setItem('hike-import-auth', hash);
@@ -622,12 +620,9 @@ document.getElementById('pw-input').addEventListener('keydown', e => {
 // Auto-unlock if already authenticated this session
 (async () => {
   const stored = sessionStorage.getItem('hike-import-auth');
-  if (stored) {
-    const h = await sha256("hikesimport");
-    if (stored === h) {
-      document.getElementById('lock-screen').style.display = 'none';
-      document.getElementById('app').style.display = 'block';
-    }
+  if (stored && stored === await sha256(CORRECT_PASS)) {
+    document.getElementById('lock-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
   }
 })();
 
