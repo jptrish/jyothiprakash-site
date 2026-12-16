@@ -586,26 +586,21 @@ function nameSimilarity(a, b) {
 }
 
 // ── PASSWORD ──────────────────────────────────────────────────────────────
-// Change this passphrase to whatever you want. It's hashed so it's not
-// visible in plain text in the source. Run: sha256("yourpassphrase") to get it.
-// Default passphrase: "hikesimport" — change before deploying!
-const PASS_HASH = "b3d3c8d4f9a1e2c5b6a7d8e9f0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9";
-// ^ placeholder hash — will be replaced below with real sha256 of "hikesimport"
-
-async function sha256(str) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
-}
+// Change CORRECT_PASS below to set a new passphrase.
+// This is a simple client-side lock — fine for a local/personal tool.
 
 const CORRECT_PASS = "hikesimport"; // change this to set a new passphrase
 
-async function checkPassword() {
+function unlock() {
+  document.getElementById('lock-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  sessionStorage.setItem('hike-import-auth', '1');
+}
+
+function checkPassword() {
   const val = document.getElementById('pw-input').value;
-  const hash = await sha256(val);
-  if (hash === await sha256(CORRECT_PASS)) {
-    document.getElementById('lock-screen').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    sessionStorage.setItem('hike-import-auth', hash);
+  if (val === CORRECT_PASS) {
+    unlock();
   } else {
     document.getElementById('lock-error').textContent = 'Incorrect passphrase.';
     document.getElementById('pw-input').value = '';
@@ -618,13 +613,7 @@ document.getElementById('pw-input').addEventListener('keydown', e => {
 });
 
 // Auto-unlock if already authenticated this session
-(async () => {
-  const stored = sessionStorage.getItem('hike-import-auth');
-  if (stored && stored === await sha256(CORRECT_PASS)) {
-    document.getElementById('lock-screen').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-  }
-})();
+if (sessionStorage.getItem('hike-import-auth') === '1') unlock();
 
 // ── GPX PARSER ────────────────────────────────────────────────────────────
 let parsedHikes = [];
