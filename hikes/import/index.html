@@ -601,7 +601,10 @@ function unlock() {
   try { sessionStorage.setItem('hike-import-auth', '1'); } catch(e) {}
 }
 
-function checkPassword() {
+// Expose this handler explicitly on window because the Unlock button uses
+// an inline onclick attribute. This also works if the script is later served
+// or transformed as a module, where ordinary function declarations are scoped.
+window.checkPassword = function checkPassword() {
   const val = document.getElementById('pw-input').value.trim();
   if (val === CORRECT_PASS) {
     unlock();
@@ -610,10 +613,10 @@ function checkPassword() {
     document.getElementById('pw-input').value = '';
     document.getElementById('pw-input').focus();
   }
-}
+};
 
 document.getElementById('pw-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') checkPassword();
+  if (e.key === 'Enter') window.checkPassword();
 });
 
 // Auto-unlock if already authenticated this session
@@ -1148,3 +1151,35 @@ function filterEditList() {
           </div>
           <div style="margin-top:12px">
             <button class="btn btn-primary btn-sm" onclick="generateEditSnippet('${h.id}')">Generate corrected line -></button>
+          </div>
+        </div>`;
+      list.appendChild(row);
+    });
+}
+
+function toggleEditRow(id) {
+  const row = document.getElementById('edit-row-' + id);
+  row.classList.toggle('open');
+}
+
+function updateEditField(el) {
+  const id = el.dataset.eid;
+  const field = el.dataset.field;
+  if (editData[id]) editData[id][field] = field === 'miles' || field === 'elev' ? parseFloat(el.value) : el.value;
+}
+
+function generateEditSnippet(id) {
+  const d = editData[id];
+  const atVal = d.at ? `"${d.at}"` : 'null';
+  const timesStr = d.times && d.times > 1 ? `,times:${d.times}` : '';
+  const isNewStr = d.isNew ? ',isNew:true' : '';
+  const ytStr = d.yt ? `,yt:"${d.yt}"` : '';
+  const line = `{id:"${d.id}",name:"${d.name}",loc:"${d.loc}",lat:${d.lat},lng:${d.lng},cat:"${d.cat}",geo:"${d.geo}",diff:"${d.diff}",elev:${d.elev},miles:${d.miles},photo:"${d.photo}",at:${atVal}${timesStr}${isNewStr}${ytStr}}`;
+  document.getElementById('edit-out-id').textContent = id;
+  document.getElementById('edit-output-code').textContent = line;
+  document.getElementById('edit-output-section').style.display = 'block';
+  document.getElementById('edit-output-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
