@@ -79,7 +79,7 @@
   #lock-error { color: var(--danger); font-size: 13px; margin-bottom: 10px; min-height: 18px; }
 
   /* MAIN APP */
-  #app { display: none; }
+  #app { display: block; }
 
   /* UPLOAD ZONE */
   .upload-zone {
@@ -371,18 +371,8 @@
   <span class="title">Import</span>
 </nav>
 
-<!-- LOCK SCREEN -->
-<div id="lock-screen" class="container">
-  <div class="lock-icon">🔒</div>
-  <h2>Hike Importer</h2>
-  <p>This tool is password-protected. Enter your passphrase to continue.</p>
-  <input type="password" id="pw-input" placeholder="Passphrase" autocomplete="current-password" />
-  <div id="lock-error"></div>
-  <button class="btn btn-primary" style="width:100%" onclick="checkPassword()">Unlock</button>
-</div>
-
 <!-- MAIN APP -->
-<div id="app">
+<div id="app" style="display:block">
   <div class="container">
     <h1>🥾 Hike Manager</h1>
     <p class="subtitle">Import from GPX, or edit existing entries directly.</p>
@@ -594,11 +584,11 @@ const CORRECT_PASS = "hikesimport"; // change this to set a new passphrase
 function unlock() {
   document.getElementById('lock-screen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
-  sessionStorage.setItem('hike-import-auth', '1');
+  try { sessionStorage.setItem('hike-import-auth', '1'); } catch(e) {}
 }
 
 function checkPassword() {
-  const val = document.getElementById('pw-input').value;
+  const val = document.getElementById('pw-input').value.trim();
   if (val === CORRECT_PASS) {
     unlock();
   } else {
@@ -613,7 +603,7 @@ document.getElementById('pw-input').addEventListener('keydown', e => {
 });
 
 // Auto-unlock if already authenticated this session
-if (sessionStorage.getItem('hike-import-auth') === '1') unlock();
+try { if (sessionStorage.getItem('hike-import-auth') === '1') unlock(); } catch(e) {}
 
 // ── GPX PARSER ────────────────────────────────────────────────────────────
 let parsedHikes = [];
