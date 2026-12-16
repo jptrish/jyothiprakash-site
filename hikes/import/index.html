@@ -458,7 +458,7 @@
 </div>
 
 <script>
-// ── EXISTING HIKES (from your map — keep this in sync when you add entries) ──
+// -- EXISTING HIKES (from your map -- keep this in sync when you add entries) --
 const EXISTING_HIKES = [
   {id:"harding-ice-field",name:"Harding Ice Field",lat:60.065,lng:-149.67,times:1},
   {id:"exit-glacier",name:"Exit Glacier",lat:60.189,lng:-149.633,times:1},
@@ -554,7 +554,7 @@ const EXISTING_HIKES = [
   {id:"shivagange",name:"Shivagange",lat:13.2283,lng:77.5833,times:1}
 ];
 
-// ── DUPLICATE DETECTION ───────────────────────────────────────────────────
+// -- DUPLICATE DETECTION ---------------------------------------------------
 // Match by: (1) coordinate proximity < 0.5km, or (2) name fuzzy match > 70%
 function findDuplicate(gpxHike) {
   let best = null, bestScore = 0;
@@ -586,9 +586,9 @@ function nameSimilarity(a, b) {
   return intersection / Math.max(wa.size, wb.size);
 }
 
-// ── PASSWORD ──────────────────────────────────────────────────────────────
+// -- PASSWORD --------------------------------------------------------------
 // Change CORRECT_PASS below to set a new passphrase.
-// This is a simple client-side lock — fine for a local/personal tool.
+// This is a simple client-side lock -- fine for a local/personal tool.
 
 const CORRECT_PASS = "hikesimport"; // change this to set a new passphrase
 
@@ -616,7 +616,7 @@ document.getElementById('pw-input').addEventListener('keydown', e => {
 // Auto-unlock if already authenticated this session
 try { if (sessionStorage.getItem('hike-import-auth') === '1') unlock(); } catch(e) {}
 
-// ── GPX PARSER ────────────────────────────────────────────────────────────
+// -- GPX PARSER ------------------------------------------------------------
 let parsedHikes = [];
 
 const dropZone = document.getElementById('drop-zone');
@@ -713,7 +713,7 @@ function parseGPX(xml, filename) {
   applyFilter();
 
   // Hide upload zone, show summary
-  dropZone.innerHTML = `<div class="icon">✅</div><h3>${parsedHikes.length} hike${parsedHikes.length !== 1 ? 's' : ''} found in <em>${filename}</em></h3><p style="margin-top:6px"><button class="btn btn-primary btn-sm" onclick="document.getElementById('gpx-input').click()">Load a different file</button></p>`;
+  dropZone.innerHTML = `<div class="icon"></div><h3>${parsedHikes.length} hike${parsedHikes.length !== 1 ? 's' : ''} found in <em>${filename}</em></h3><p style="margin-top:6px"><button class="btn btn-primary btn-sm" onclick="document.getElementById('gpx-input').click()">Load a different file</button></p>`;
 }
 
 function haversine(a, b) {
@@ -724,7 +724,7 @@ function haversine(a, b) {
   return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1-x));
 }
 
-// ── RENDER ────────────────────────────────────────────────────────────────
+// -- RENDER ----------------------------------------------------------------
 function renderHikes() {
   const list = document.getElementById('hike-list');
   list.innerHTML = '';
@@ -740,12 +740,12 @@ function renderHikes() {
 
     const dupeMatchHint = dupe
       ? (dupe.matchType === 'location'
-          ? `📍 ${dupe.distMi} mi from "${dupe.existing.name}"`
-          : `🔤 ${dupe.score}% name match with "${dupe.existing.name}"`)
+          ? `&#x1F4CD; ${dupe.distMi} mi from "${dupe.existing.name}"`
+          : `&#x1F524; ${dupe.score}% name match with "${dupe.existing.name}"`)
       : '';
 
     const dupeBadge = dupe
-      ? `<span class="dupe-badge">♻️ Already logged</span>`
+      ? `<span class="dupe-badge"> Already logged</span>`
       : '';
 
     // Pre-fill from existing entry for dupes, blank for new
@@ -761,15 +761,15 @@ function renderHikes() {
 
     const dupeNote = dupe ? `
       <div class="dupe-note">
-        <p>♻️ Matches existing entry: <strong>${dupe.existing.name}</strong> (${dupeMatchHint}).</p>
+        <p> Matches existing entry: <strong>${dupe.existing.name}</strong> (${dupeMatchHint}).</p>
         <p style="font-size:12px;color:var(--dupe);margin-bottom:6px">Choose what selecting this hike should do:</p>
         <div class="dupe-mode-toggle">
-          <button class="dupe-mode-btn active" data-idx="${h._idx}" data-mode="repeat" onclick="setDupeMode(this)">🔁 Increment repeat count</button>
-          <button class="dupe-mode-btn" data-idx="${h._idx}" data-mode="replace" onclick="setDupeMode(this)">✏️ Replace/correct entry</button>
+          <button class="dupe-mode-btn active" data-idx="${h._idx}" data-mode="repeat" onclick="setDupeMode(this)">&#x1F501; Increment repeat count</button>
+          <button class="dupe-mode-btn" data-idx="${h._idx}" data-mode="replace" onclick="setDupeMode(this)"> Replace/correct entry</button>
         </div>
       </div>` : '';
 
-    // Edit fields — always shown for new; hidden in repeat mode for dupes
+    // Edit fields -- always shown for new; hidden in repeat mode for dupes
     const editFields = `
         <div class="hike-fields" data-dupe-fields="${h._idx}" ${dupe ? 'style="display:none"' : ''}>
           <div class="field-group">
@@ -787,7 +787,7 @@ function renderHikes() {
             </select>
           </div>
           <div class="field-group">
-            <label>Geo Tag (AK, SW, WA, CA…)</label>
+            <label>Geo Tag (AK, SW, WA, CA...)</label>
             <input type="text" data-field="geo" data-idx="${h._idx}" value="${fGeo}" placeholder="2-letter region" maxlength="4" oninput="updateField(this)" />
           </div>
           <div class="field-group">
@@ -807,7 +807,7 @@ function renderHikes() {
           </div>
           <div class="field-group full">
             <label>AllTrails URL</label>
-            <input type="url" data-field="at" data-idx="${h._idx}" value="${fAt || ''}" placeholder="https://www.alltrails.com/trail/…" oninput="updateField(this)" />
+            <input type="url" data-field="at" data-idx="${h._idx}" value="${fAt || ''}" placeholder="https://www.alltrails.com/trail/..." oninput="updateField(this)" />
           </div>
         </div>`;
 
@@ -816,10 +816,10 @@ function renderHikes() {
       <div class="hike-info">
         <div class="hike-name">${h.name}</div>
         <div class="hike-meta">
-          <span>📅 ${h.dateStr || '(no date)'}</span>
-          <span>📏 ${h.miles} mi</span>
-          <span>⬆️ ${h.elev.toLocaleString()} ft gain</span>
-          <span>📍 ${h.lat}, ${h.lng}</span>
+          <span>&#x1F4C5; ${h.dateStr || '(no date)'}</span>
+          <span>&#x1F4CF; ${h.miles} mi</span>
+          <span> ${h.elev.toLocaleString()} ft gain</span>
+          <span>&#x1F4CD; ${h.lat}, ${h.lng}</span>
         </div>
         ${dupeNote}
         ${editFields}
@@ -840,7 +840,7 @@ function updateField(el) {
   if (hike) hike[field] = el.value;
 }
 
-// ── FILTER ────────────────────────────────────────────────────────────────
+// -- FILTER ----------------------------------------------------------------
 function applyFilter() {
   const after = document.getElementById('date-filter').value;
   let visible = 0, hidden = 0;
@@ -856,3 +856,292 @@ function applyFilter() {
     }
   });
 
+  document.getElementById('filter-count').textContent =
+    `Showing ${visible} hike${visible !== 1 ? 's' : ''}${hidden ? ` . ${hidden} older hike${hidden !== 1 ? 's' : ''} hidden` : ''}`;
+
+  updateSelCount();
+}
+
+// -- SELECT ----------------------------------------------------------------
+function onCheck(cb) {
+  const card = cb.closest('.hike-card');
+  if (cb.checked) card.classList.add('selected');
+  else card.classList.remove('selected');
+  updateSelCount();
+}
+
+function toggleSelectAll() {
+  const checked = document.getElementById('select-all').checked;
+  document.querySelectorAll('.hike-card:not(.filtered-out) .hike-check').forEach(cb => {
+    cb.checked = checked;
+    cb.closest('.hike-card').classList.toggle('selected', checked);
+  });
+  updateSelCount();
+}
+
+function updateSelCount() {
+  const n = document.querySelectorAll('.hike-card:not(.filtered-out) .hike-check:checked').length;
+  document.getElementById('sel-count-label').textContent = `${n} hike${n !== 1 ? 's' : ''} selected`;
+  const bar = document.getElementById('action-bar');
+  bar.style.display = n > 0 ? 'flex' : 'none';
+}
+
+// -- GENERATE SNIPPET ------------------------------------------------------
+function generateSnippet() {
+  const checked = Array.from(document.querySelectorAll('.hike-card:not(.filtered-out) .hike-check:checked'));
+  const idxs = checked.map(cb => parseInt(cb.dataset.idx));
+  const selected = parsedHikes.filter(h => idxs.includes(h._idx));
+
+  const newHikes = selected.filter(h => !h._dupe);
+  const dupeHikes = selected.filter(h => h._dupe);
+  const dateStr = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+
+  let snippet = '';
+
+  // New entries to add
+  if (newHikes.length > 0) {
+    const lines = newHikes.map(h => {
+      const atVal = h.at ? `"${h.at}"` : 'null';
+      return `  {id:"${h.id}",name:"${h.name}",loc:"${h.loc}",lat:${h.lat},lng:${h.lng},cat:"${h.cat}",geo:"${h.geo}",diff:"${h.diff}",elev:${h.elev},miles:${h.miles},photo:"${h.photo}",at:${atVal}}`;
+    });
+    snippet += `// -- NEW ENTRIES -- paste before the closing ] in var hikes=[...] (${dateStr})\n`;
+    snippet += lines.join(',\n') + ',\n';
+  }
+
+  // Repeat count updates (mode = 'repeat')
+  const repeatHikes = dupeHikes.filter(h => h._dupeMode !== 'replace');
+  const replaceHikes = dupeHikes.filter(h => h._dupeMode === 'replace');
+
+  if (repeatHikes.length > 0) {
+    snippet += `\n// -- REPEAT HIKES -- find each id and add/increment the times field\n`;
+    repeatHikes.forEach(h => {
+      const ex = h._dupe.existing;
+      const newTimes = (ex.times || 1) + 1;
+      snippet += `//   id:"${ex.id}" (${ex.name}) -> set times:${newTimes}  . last hiked ${h.dateStr || 'unknown'}\n`;
+    });
+  }
+
+  // Replace/correct entries (mode = 'replace')
+  if (replaceHikes.length > 0) {
+    snippet += `\n// -- CORRECTED ENTRIES -- find each id and replace the whole object\n`;
+    replaceHikes.forEach(h => {
+      const ex = h._dupe.existing;
+      const atVal = h.at ? `"${h.at}"` : 'null';
+      const timesStr = ex.times && ex.times > 1 ? `,times:${ex.times}` : '';
+      snippet += `// FIND:    {id:"${ex.id}",...}\n`;
+      snippet += `// REPLACE: {id:"${ex.id}",name:"${h.name}",loc:"${h.loc}",lat:${h.lat},lng:${h.lng},cat:"${h.cat}",geo:"${h.geo}",diff:"${h.diff}",elev:${h.elev},miles:${h.miles},photo:"${h.photo}",at:${atVal}${timesStr}}\n\n`;
+    });
+  }
+
+  document.getElementById('output-code').textContent = snippet.trim();
+  document.getElementById('output-section').style.display = 'block';
+  document.getElementById('output-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copySnippet(codeId, btnId) {
+  const text = document.getElementById(codeId).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById(btnId);
+    const orig = btn.textContent;
+    btn.textContent = 'v Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2500);
+  });
+}
+
+// -- DUPE MODE TOGGLE -----------------------------------------------------
+function setDupeMode(btn) {
+  const idx = parseInt(btn.dataset.idx);
+  const mode = btn.dataset.mode;
+  const hike = parsedHikes.find(h => h._idx === idx);
+  if (hike) hike._dupeMode = mode;
+
+  // Update button styles
+  btn.closest('.dupe-mode-toggle').querySelectorAll('.dupe-mode-btn').forEach(b => {
+    b.classList.toggle('active', b === btn);
+  });
+
+  // Show/hide edit fields
+  const fields = document.querySelector(`[data-dupe-fields="${idx}"]`);
+  if (fields) fields.style.display = mode === 'replace' ? 'grid' : 'none';
+}
+
+// -- TAB SWITCHING ---------------------------------------------------------
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', ['import','edit'][i] === name));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-'+name));
+  if (name === 'edit') renderEditList();
+}
+
+// -- EDIT EXISTING ---------------------------------------------------------
+// Full existing hike data (with all fields) for the edit tab
+const FULL_EXISTING = [
+  {id:"harding-ice-field",name:"Harding Ice Field",loc:"Kenai Fjords NP, AK",lat:60.065,lng:-149.67,cat:"np",geo:"AK",diff:"Epic",elev:3650,miles:8.2,photo:"ak",at:"https://www.alltrails.com/trail/us/alaska/harding-icefield-trail"},
+  {id:"exit-glacier",name:"Exit Glacier",loc:"Kenai Fjords NP, AK",lat:60.189,lng:-149.633,cat:"np",geo:"AK",diff:"Easy",elev:200,miles:1.8,photo:"ak",at:"https://www.alltrails.com/trail/us/alaska/exit-glacier-trail"},
+  {id:"angels-landing",name:"Angel's Landing",loc:"Zion NP, UT",lat:37.2692,lng:-112.9476,cat:"np",geo:"SW",diff:"Hard",elev:1488,miles:5.4,photo:"angel",at:"https://www.alltrails.com/trail/us/utah/angels-landing-trail"},
+  {id:"canyon-overlook",name:"Canyon Overlook",loc:"Zion NP, UT",lat:37.213,lng:-112.9428,cat:"np",geo:"SW",diff:"Easy",elev:163,miles:1.0,photo:"arch",at:"https://www.alltrails.com/trail/us/utah/canyon-overlook-trail"},
+  {id:"delicate-arch",name:"Delicate Arch",loc:"Arches NP, UT",lat:38.7436,lng:-109.4993,cat:"np",geo:"SW",diff:"Moderate",elev:480,miles:3.0,photo:"arch",at:"https://www.alltrails.com/trail/us/utah/delicate-arch-trail"},
+  {id:"havasu-falls",name:"Havasu Falls",loc:"Grand Canyon, AZ",lat:36.2553,lng:-112.698,cat:"other",geo:"SW",diff:"Hard",elev:2400,miles:20.0,photo:"havasu",at:"https://www.alltrails.com/trail/us/arizona/havasu-falls-trail"},
+  {id:"sedona-airport",name:"Sedona Airport Loop",loc:"Sedona, AZ",lat:34.863,lng:-111.7908,cat:"other",geo:"SW",diff:"Easy",elev:200,miles:3.4,photo:"sedona",at:"https://www.alltrails.com/trail/us/arizona/airport-loop-trail"},
+  {id:"cathedral-rock",name:"Cathedral Rock via Baldwin Trail",loc:"Sedona, AZ",lat:34.823,lng:-111.7926,cat:"other",geo:"SW",diff:"Moderate",elev:742,miles:1.5,photo:"sedona",at:"https://www.alltrails.com/trail/us/arizona/cathedral-rock-trail"},
+  {id:"grinnell-glacier",name:"Grinnell Glacier",loc:"Glacier NP, MT",lat:48.7596,lng:-113.7185,cat:"np",geo:"MT",diff:"Hard",elev:1597,miles:11.0,photo:"glacier",at:"https://www.alltrails.com/trail/us/montana/grinnell-glacier-trail"},
+  {id:"mary-virginia-falls",name:"Mary & Virginia Falls",loc:"Glacier NP, MT",lat:48.6905,lng:-113.718,cat:"np",geo:"MT",diff:"Moderate",elev:800,miles:6.8,photo:"glacier",at:"https://www.alltrails.com/trail/us/montana/virginia-falls-trail"},
+  {id:"avalanche-lake",name:"Avalanche Lake",loc:"Glacier NP, MT",lat:48.6768,lng:-113.8194,cat:"np",geo:"MT",diff:"Moderate",elev:728,miles:5.9,photo:"glacier",at:"https://www.alltrails.com/trail/us/montana/avalanche-lake-trail"},
+  {id:"hidden-lake",name:"Hidden Lake",loc:"Glacier NP, MT",lat:48.6958,lng:-113.719,cat:"np",geo:"MT",diff:"Moderate",elev:1458,miles:5.3,photo:"glacier",at:"https://www.alltrails.com/trail/us/montana/hidden-lake-overlook-and-hidden-lake-trail"},
+  {id:"laduke",name:"Laduke Trail",loc:"Gardiner, MT",lat:45.0406,lng:-110.72,cat:"other",geo:"MT",diff:"Moderate",elev:600,miles:3.0,photo:"glacier",at:null},
+  {id:"cascade-pass",name:"Cascade Pass & Sahale Arm",loc:"North Cascades, WA",lat:48.4754,lng:-121.0736,cat:"np",geo:"WA",diff:"Hard",elev:3800,miles:12.4,photo:"cascades",at:"https://www.alltrails.com/trail/us/washington/cascade-pass-and-sahale-arm-trail"},
+  {id:"maple-pass",name:"Maple Pass Loop",loc:"North Cascades, WA",lat:48.5167,lng:-120.65,cat:"np",geo:"WA",diff:"Hard",elev:2100,miles:7.2,photo:"cascades",at:"https://www.alltrails.com/trail/us/washington/maple-pass-loop"},
+  {id:"colchuck-lake",name:"Colchuck Lake",loc:"Okanogan-Wenatchee NF, WA",lat:47.5289,lng:-120.8334,cat:"np",geo:"WA",diff:"Hard",elev:2280,miles:8.4,photo:"alpine",at:"https://www.alltrails.com/trail/us/washington/colchuck-lake-trail"},
+  {id:"cirque-rim",name:"Cirque Rim to Sunrise View Point",loc:"Olympic NP, WA",lat:47.9647,lng:-123.4999,cat:"np",geo:"WA",diff:"Moderate",elev:1500,miles:5.0,photo:"cascades",at:null},
+  {id:"cape-flattery",name:"Cape Flattery",loc:"Olympic Peninsula, WA",lat:48.3833,lng:-124.7167,cat:"other",geo:"WA",diff:"Easy",elev:200,miles:1.5,photo:"coast",at:"https://www.alltrails.com/trail/us/washington/cape-flattery-trail"},
+  {id:"east-bluff",name:"East Bluff & East Bluff Woods Trail Loop",loc:"Devil's Lake SP, WI",lat:43.4167,lng:-89.7333,cat:"other",geo:"WI",diff:"Moderate",elev:750,miles:3.6,photo:"midwest",at:"https://www.alltrails.com/trail/us/wisconsin/east-bluff-trail"},
+  {id:"upper-yosemite-falls",name:"Upper Yosemite Falls & Yosemite Point",loc:"Yosemite NP, CA",lat:37.7657,lng:-119.5936,cat:"np",geo:"CA",diff:"Hard",elev:2700,miles:7.2,photo:"yos",at:"https://www.alltrails.com/trail/us/california/upper-yosemite-fall-trail"},
+  {id:"four-mile-trail",name:"4-Mile Trail + Panorama Trail",loc:"Yosemite NP, CA",lat:37.7299,lng:-119.6147,cat:"np",geo:"CA",diff:"Hard",elev:3200,miles:8.5,photo:"yos",at:"https://www.alltrails.com/trail/us/california/four-mile-trail"},
+  {id:"mist-trail",name:"Mist Trail (Vernal + Nevada Falls)",loc:"Yosemite NP, CA",lat:37.7302,lng:-119.5587,cat:"np",geo:"CA",diff:"Moderate",elev:1900,miles:6.6,photo:"mist",at:"https://www.alltrails.com/trail/us/california/mist-trail-to-vernal-and-nevada-falls"},
+  {id:"moro-rock",name:"Moro Rock",loc:"Sequoia NP, CA",lat:36.5469,lng:-118.7684,cat:"np",geo:"CA",diff:"Moderate",elev:300,miles:0.6,photo:"yos",at:"https://www.alltrails.com/trail/us/california/moro-rock-trail"},
+  {id:"pear-lakes",name:"Pear Lakes Trail",loc:"Sequoia NP, CA",lat:36.5824,lng:-118.6931,cat:"np",geo:"CA",diff:"Hard",elev:2400,miles:12.4,photo:"sierra",at:"https://www.alltrails.com/trail/us/california/pear-lake-trail"},
+  {id:"wapama",name:"Wapama Falls",loc:"Hetch Hetchy, Yosemite NP, CA",lat:37.9467,lng:-119.7943,cat:"np",geo:"CA",diff:"Easy",elev:400,miles:5.0,photo:"mist",at:"https://www.alltrails.com/trail/us/california/wapama-falls-trail"},
+  {id:"sentinel-dome",name:"Sentinel Dome & Taft Point Loop",loc:"Yosemite NP, CA",lat:37.7078,lng:-119.593,cat:"np",geo:"CA",diff:"Moderate",elev:1100,miles:4.9,photo:"yos",at:"https://www.alltrails.com/trail/us/california/sentinel-dome-and-taft-point-loop-trail"},
+  {id:"parker-lake",name:"Parker Lake",loc:"Eastern Sierra, CA",lat:37.8396,lng:-119.1,cat:"ca",geo:"CA",diff:"Easy",elev:440,miles:3.8,photo:"sierra",at:"https://www.alltrails.com/trail/us/california/parker-lake-trail"},
+  {id:"crowley-columns",name:"Crowley Columns",loc:"Eastern Sierra, CA",lat:37.5816,lng:-118.8406,cat:"ca",geo:"CA",diff:"Easy",elev:200,miles:2.0,photo:"sierra",at:null},
+  {id:"crystal-lake",name:"Crystal Lake",loc:"Mammoth Lakes, CA",lat:37.6191,lng:-118.9703,cat:"ca",geo:"CA",diff:"Moderate",elev:700,miles:2.0,photo:"sierra",at:"https://www.alltrails.com/trail/us/california/crystal-lake-trail--2"},
+  {id:"big-pine-lakes",name:"Big Pine Lakes",loc:"Eastern Sierra, CA",lat:37.1312,lng:-118.4785,cat:"ca",geo:"CA",diff:"Moderate",elev:1900,miles:11.4,photo:"sierra",at:"https://www.alltrails.com/trail/us/california/first-and-second-lakes-via-north-fork-trail"},
+  {id:"heart-lake",name:"Heart Lake",loc:"Mammoth Lakes, CA",lat:37.5966,lng:-119.0566,cat:"ca",geo:"CA",diff:"Moderate",elev:600,miles:4.0,photo:"sierra",at:null},
+  {id:"mcleod-lake",name:"McLeod Lake Trail",loc:"Mammoth Lakes, CA",lat:37.68,lng:-119.0,cat:"ca",geo:"CA",diff:"Easy",elev:350,miles:3.8,photo:"sierra",at:"https://www.alltrails.com/trail/us/california/mcleod-lake-trail"},
+  {id:"condor-gulch",name:"Condor Gulch to High Peaks",loc:"Pinnacles NP, CA",lat:36.4905,lng:-121.1969,cat:"np",geo:"CA",diff:"Moderate",elev:1300,miles:6.7,photo:"sedona",at:"https://www.alltrails.com/trail/us/california/condor-gulch-and-high-peaks-trail"},
+  {id:"old-pinnacles",name:"Old Pinnacles, Balconies & Juniper Canyon",loc:"Pinnacles NP, CA",lat:36.4822,lng:-121.2147,cat:"np",geo:"CA",diff:"Moderate",elev:800,miles:5.3,photo:"sedona",at:"https://www.alltrails.com/trail/us/california/old-pinnacles-balconies-cave-and-juniper-canyon-loop"},
+  {id:"monkey-rock",name:"Monkey Rock Trail",loc:"Lake Tahoe, CA",lat:39.0968,lng:-120.133,cat:"ca",geo:"CA",diff:"Easy",elev:300,miles:2.0,photo:"tahoe",at:"https://www.alltrails.com/trail/us/california/monkey-rock-trail"},
+  {id:"east-shore",name:"East Shore Trail",loc:"Lake Tahoe, CA",lat:39.1,lng:-119.95,cat:"ca",geo:"CA",diff:"Easy",elev:200,miles:3.0,photo:"tahoe",at:"https://www.alltrails.com/trail/us/nevada/tahoe-east-shore-trail"},
+  {id:"eagle-rock",name:"Eagle Rock Trail",loc:"Lake Tahoe, CA",lat:38.959,lng:-120.103,cat:"ca",geo:"CA",diff:"Easy",elev:400,miles:1.5,photo:"tahoe",at:"https://www.alltrails.com/trail/us/california/eagle-rock-trail"},
+  {id:"vikingsholm",name:"Vikingsholm Trail",loc:"Lake Tahoe, CA",lat:38.951,lng:-120.106,cat:"ca",geo:"CA",diff:"Easy",elev:490,miles:1.8,photo:"tahoe",at:"https://www.alltrails.com/trail/us/california/vikingsholm-trail"},
+  {id:"round-top-peak",name:"Round Top Peak via Kit Carson Pass",loc:"Carson Pass, CA",lat:38.6833,lng:-119.9833,cat:"ca",geo:"CA",diff:"Hard",elev:1800,miles:8.5,photo:"carson",at:"https://www.alltrails.com/trail/us/california/round-top-lake-and-winnemucca-lake-loop-trail"},
+  {id:"partington-cove",name:"Partington Cove",loc:"Big Sur, CA",lat:36.172,lng:-121.6816,cat:"ca",geo:"CA",diff:"Easy",elev:200,miles:1.0,photo:"bigsur",at:"https://www.alltrails.com/trail/us/california/partington-cove-trail"},
+  {id:"tanbark",name:"Tanbark Trail & Tin House Loop",loc:"Big Sur, CA",lat:36.196,lng:-121.6929,cat:"ca",geo:"CA",diff:"Hard",elev:1800,miles:6.4,photo:"bigsur",at:"https://www.alltrails.com/trail/us/california/tin-house-loop-tanbark-trail"},
+  {id:"soberanes",name:"Soberanes Canyon",loc:"Big Sur, CA",lat:36.4527,lng:-121.9252,cat:"ca",geo:"CA",diff:"Hard",elev:2800,miles:6.0,photo:"bigsur",at:"https://www.alltrails.com/trail/us/california/soberanes-canyon-trail"},
+  {id:"skyline-sea",name:"Skyline to the Sea (Waterman Gap)",loc:"Big Basin Redwoods SP, CA",lat:37.1741,lng:-122.2222,cat:"ca",geo:"CA",diff:"Hard",elev:2800,miles:29.0,photo:"redwood",at:"https://www.alltrails.com/trail/us/california/skyline-to-the-sea-trail"},
+  {id:"wilder-ranch",name:"Baldwin, Enchanted, Wilder Ridge Loop",loc:"Wilder Ranch SP, Santa Cruz, CA",lat:36.9757,lng:-122.0806,cat:"ca",geo:"CA",diff:"Moderate",elev:900,miles:8.5,photo:"santacruz",at:"https://www.alltrails.com/trail/us/california/wilder-ridge-and-long-meadow-loop"},
+  {id:"webb-canyon",name:"Webb Canyon & Mine Hill Loop",loc:"Almaden Quicksilver, CA",lat:37.201,lng:-121.873,cat:"bayarea",geo:"CA",diff:"Moderate",elev:1100,miles:7.5,photo:"forest",at:null},
+  {id:"harmony-gate",name:"Harmony Gate & Olive Orchard",loc:"Hollister Hills, CA",lat:36.79,lng:-121.36,cat:"ca",geo:"CA",diff:"Easy",elev:300,miles:3.0,photo:"forest",at:null},
+  {id:"zinfandel",name:"Zinfandel to Lookout Trail & Maisie's Peak",loc:"Pichetti Ranch / Stevens Creek, CA",lat:37.3215,lng:-122.1007,cat:"bayarea",geo:"CA",diff:"Moderate",elev:850,miles:5.2,photo:"forest",at:"https://www.alltrails.com/trail/us/california/zinfandel-trail-to-lookout-trail-and-vista-loop"},
+  {id:"steep-ravine",name:"Steep Ravine, Dipsea & Matt Davis Loop",loc:"Mill Valley, CA",lat:37.9071,lng:-122.586,cat:"bayarea",geo:"CA",diff:"Moderate",elev:1800,miles:6.8,photo:"coast",at:"https://www.alltrails.com/trail/us/california/matt-davis-steep-ravine-and-dipsea-loop"},
+  {id:"dipsea",name:"Dipsea Trail",loc:"Marin, CA",lat:37.9021,lng:-122.5527,cat:"bayarea",geo:"CA",diff:"Hard",elev:2700,miles:10.0,photo:"coast",at:"https://www.alltrails.com/trail/us/california/dipsea-trail--2"},
+  {id:"kirby-cove",name:"Kirby Cove",loc:"Golden Gate NRA, CA",lat:37.8338,lng:-122.5029,cat:"bayarea",geo:"CA",diff:"Easy",elev:250,miles:2.2,photo:"coast",at:"https://www.alltrails.com/trail/us/california/kirby-cove-trail"},
+  {id:"tennessee-valley",name:"Tennessee Valley",loc:"Golden Gate NRA, CA",lat:37.8696,lng:-122.5375,cat:"bayarea",geo:"CA",diff:"Easy",elev:350,miles:3.8,photo:"coast",at:"https://www.alltrails.com/trail/us/california/tennessee-valley-trail"},
+  {id:"alta-trail",name:"Alta Trail",loc:"Marin County, CA",lat:37.9124,lng:-122.566,cat:"bayarea",geo:"CA",diff:"Moderate",elev:700,miles:4.0,photo:"coast",at:null},
+  {id:"lands-end",name:"Lands End",loc:"Golden Gate NRA, CA",lat:37.7802,lng:-122.5082,cat:"bayarea",geo:"CA",diff:"Easy",elev:300,miles:3.5,photo:"coast",at:"https://www.alltrails.com/trail/us/california/lands-end-trail"},
+  {id:"mori-point",name:"Mori Point",loc:"Pacifica, CA",lat:37.6133,lng:-122.4895,cat:"bayarea",geo:"CA",diff:"Easy",elev:360,miles:2.5,photo:"bayarea",at:"https://www.alltrails.com/trail/us/california/mori-point-trail"},
+  {id:"pedro-point",name:"Pedro Point",loc:"Pacifica, CA",lat:37.5817,lng:-122.5049,cat:"bayarea",geo:"CA",diff:"Moderate",elev:900,miles:3.5,photo:"coast",at:null},
+  {id:"batteries-bluffs",name:"Batteries to Bluffs",loc:"Golden Gate NRA, CA",lat:37.7958,lng:-122.532,cat:"bayarea",geo:"CA",diff:"Easy",elev:280,miles:1.4,photo:"coast",at:"https://www.alltrails.com/trail/us/california/battery-to-bluffs-trail"},
+  {id:"milagra",name:"Milagra Overlook",loc:"Pacifica, CA",lat:37.6317,lng:-122.4927,cat:"bayarea",geo:"CA",diff:"Easy",elev:280,miles:1.8,photo:"bayarea",at:null},
+  {id:"north-peak",name:"North Peak via Montara Mountain",loc:"Pacifica, CA",lat:37.5667,lng:-122.508,cat:"bayarea",geo:"CA",diff:"Moderate",elev:1460,miles:6.0,photo:"bayarea",at:"https://www.alltrails.com/trail/us/california/north-peak-via-montara-mountain-trail"},
+  {id:"tv-muir-beach",name:"Tennessee Valley to Muir Beach",loc:"Golden Gate NRA, CA",lat:37.8636,lng:-122.528,cat:"bayarea",geo:"CA",diff:"Moderate",elev:900,miles:8.1,photo:"coast",at:"https://www.alltrails.com/trail/us/california/tennessee-valley-to-muir-beach-via-coastal-trail"},
+  {id:"baquiano-sweeney",name:"Baquiano, Sweeney Ridge & Mori Ridge",loc:"Pacifica, CA",lat:37.6133,lng:-122.4845,cat:"bayarea",geo:"CA",diff:"Moderate",elev:1400,miles:8.0,photo:"bayarea",at:null},
+  {id:"summit-loop",name:"Summit Loop & Ridge Trail",loc:"San Bruno Mountain SP, CA",lat:37.6906,lng:-122.4338,cat:"bayarea",geo:"CA",diff:"Moderate",elev:900,miles:4.1,photo:"bayarea",at:"https://www.alltrails.com/trail/us/california/summit-loop-trail"},
+  {id:"coastal-miwok",name:"Coastal, Miwok & Bonita Lighthouse Loop",loc:"Golden Gate NRA, CA",lat:37.8333,lng:-122.5283,cat:"bayarea",geo:"CA",diff:"Moderate",elev:900,miles:4.5,photo:"coast",at:"https://www.alltrails.com/trail/us/california/coastal-miwok-and-bonita-lighthouse-loop"},
+  {id:"tv-coastal-fox",name:"Tennessee Valley, Muir Beach, Coastal & Fox Trail",loc:"Golden Gate NRA, CA",lat:37.862,lng:-122.522,cat:"bayarea",geo:"CA",diff:"Moderate",elev:950,miles:7.5,photo:"coast",at:null},
+  {id:"sweeney-ridge",name:"Sweeney Ridge",loc:"Pacifica, CA",lat:37.6167,lng:-122.4728,cat:"bayarea",geo:"CA",diff:"Moderate",elev:1200,miles:5.6,photo:"bayarea",at:"https://www.alltrails.com/trail/us/california/sweeney-ridge-trail"},
+  {id:"mission-peak",name:"Panorama Trail, Mission Peak",loc:"Fremont, CA",lat:37.513,lng:-121.88,cat:"bayarea",geo:"CA",diff:"Hard",elev:2100,miles:6.4,photo:"bayarea",at:"https://www.alltrails.com/trail/us/california/mission-peak-regional-preserve"},
+  {id:"slacker-hawk",name:"Slacker Hill & Hawk Hill via Coastal Trail",loc:"Golden Gate NRA, CA",lat:37.8333,lng:-122.505,cat:"bayarea",geo:"CA",diff:"Moderate",elev:1525,miles:7.0,photo:"coast",at:"https://www.alltrails.com/trail/us/california/slacker-hill-and-hawk-hill-via-coastal-trail"},
+  {id:"french-bridle",name:"French, Bridle & Stream Trail Loop",loc:"Redwood Regional Park, CA",lat:37.8083,lng:-122.15,cat:"bayarea",geo:"CA",diff:"Moderate",elev:800,miles:5.0,photo:"redwood",at:null},
+  {id:"little-yosemite",name:"Little Yosemite via Camp Ohlone Loop",loc:"Sunol Wilderness, CA",lat:37.5133,lng:-121.8283,cat:"bayarea",geo:"CA",diff:"Moderate",elev:900,miles:6.1,photo:"mist",at:"https://www.alltrails.com/trail/us/california/little-yosemite-and-camp-ohlone-loop"},
+  {id:"dawn-falls",name:"Dawn Falls Trail",loc:"Marin County, CA",lat:37.92,lng:-122.57,cat:"bayarea",geo:"CA",diff:"Easy",elev:320,miles:2.0,photo:"forest",at:"https://www.alltrails.com/trail/us/california/dawn-falls-trail"},
+  {id:"saratoga-gap",name:"Saratoga Gap & Ridge Loop",loc:"Castle Rock SP, CA",lat:37.2313,lng:-122.0934,cat:"bayarea",geo:"CA",diff:"Moderate",elev:1200,miles:7.2,photo:"forest",at:"https://www.alltrails.com/trail/us/california/saratoga-gap-and-ridge-trail-loop"},
+  {id:"whittemore-gulch",name:"Whittemore Gulch & Harkins Ridge",loc:"Purisima Creek, CA",lat:37.4265,lng:-122.3551,cat:"bayarea",geo:"CA",diff:"Hard",elev:1500,miles:5.8,photo:"forest",at:"https://www.alltrails.com/trail/us/california/whittemore-gulch-and-harkins-ridge-loop"},
+  {id:"purisima-creek",name:"Purisima Creek & Whittemore Gulch Loop",loc:"Purisima Creek, Half Moon Bay, CA",lat:37.432,lng:-122.355,cat:"bayarea",geo:"CA",diff:"Moderate",elev:1200,miles:7.5,photo:"redwood",at:"https://www.alltrails.com/trail/us/california/whittemore-gulch-and-purisima-creek-loop-trail"},
+  {id:"bills-barnabe",name:"Bill's Trail to Mt. Barnabe Peak Loop",loc:"Samuel P Taylor SP, Marin, CA",lat:38.0086,lng:-122.7288,cat:"bayarea",geo:"CA",diff:"Moderate",elev:1300,miles:7.0,photo:"marin",at:"https://www.alltrails.com/trail/us/california/bills-trail-to-mount-barnabe-peak-loop"},
+  {id:"seaview-tilden",name:"Seaview Trail",loc:"Tilden Regional Preserve, CA",lat:37.9033,lng:-122.2396,cat:"bayarea",geo:"CA",diff:"Moderate",elev:700,miles:5.0,photo:"bayarea",at:"https://www.alltrails.com/trail/us/california/seaview-trail--4"},
+  {id:"ace-pedro",name:"Ace Trail to Pedro Point Headlands",loc:"Pacifica, CA",lat:37.578,lng:-122.507,cat:"bayarea",geo:"CA",diff:"Moderate",elev:900,miles:4.0,photo:"coast",at:"https://www.alltrails.com/trail/us/california/ace-trail"},
+  {id:"montara-loop",name:"Montara Mountain North Peak Loop",loc:"Pacifica, CA",lat:37.5635,lng:-122.509,cat:"bayarea",geo:"CA",diff:"Hard",elev:1800,miles:9.0,photo:"bayarea",at:"https://www.alltrails.com/trail/us/california/montara-mountain-north-peak-loop"},
+  {id:"alta-montara-loop",name:"Alta Vista & Montara Mountain Loop",loc:"Pacifica, CA",lat:37.569,lng:-122.508,cat:"bayarea",geo:"CA",diff:"Hard",elev:1700,miles:8.5,photo:"bayarea",at:"https://www.alltrails.com/trail/us/california/alta-vista-and-montara-mountain-loop"},
+  {id:"wiliwilinui",name:"Wiliwilinui Ridge Trail",loc:"Oahu, HI",lat:21.315,lng:-157.7793,cat:"hawaii",geo:"HI",diff:"Hard",elev:1500,miles:5.6,photo:"hawaii",at:"https://www.alltrails.com/trail/us/hawaii/wiliwilinui-trail"},
+  {id:"lanikai-pillbox",name:"Lanikai Pillbox",loc:"Oahu, HI",lat:21.39,lng:-157.7157,cat:"hawaii",geo:"HI",diff:"Moderate",elev:700,miles:1.8,photo:"hawaii",at:"https://www.alltrails.com/trail/us/hawaii/lanikai-pillbox-hike"},
+  {id:"makapuu",name:"Makapu'u Lighthouse Trail",loc:"Oahu, HI",lat:21.3094,lng:-157.6502,cat:"hawaii",geo:"HI",diff:"Easy",elev:500,miles:2.0,photo:"hawaii",at:"https://www.alltrails.com/trail/us/hawaii/makapuu-point-lighthouse-trail"},
+  {id:"hanakapi-ai",name:"Hanakapi'ai Beach (Kalalau Trail)",loc:"Kauai, HI",lat:22.2234,lng:-159.5917,cat:"hawaii",geo:"HI",diff:"Hard",elev:800,miles:4.0,photo:"kauai",at:"https://www.alltrails.com/trail/us/hawaii/hanakapi-ai-beach-trail"},
+  {id:"onomea",name:"Onomea Trail",loc:"Hilo, Big Island, HI",lat:19.89,lng:-155.1,cat:"hawaii",geo:"HI",diff:"Easy",elev:150,miles:1.5,photo:"hawaii",at:"https://www.alltrails.com/trail/us/hawaii/onomea-trail"},
+  {id:"captain-cook",name:"Captain Cook Monument Trail",loc:"Kona, Big Island, HI",lat:19.4743,lng:-155.9231,cat:"hawaii",geo:"HI",diff:"Hard",elev:1400,miles:3.9,photo:"hawaii",at:"https://www.alltrails.com/trail/us/hawaii/captain-cook-monument-trail"},
+  {id:"makalawena",name:"Makalawena Beach",loc:"Kona, Big Island, HI",lat:19.72,lng:-156.05,cat:"hawaii",geo:"HI",diff:"Moderate",elev:200,miles:3.0,photo:"hawaii",at:"https://www.alltrails.com/trail/us/hawaii/makalawena-beach-trail"},
+  {id:"mount-batur",name:"Mount Batur Sunrise",loc:"Bali, Indonesia",lat:-8.2422,lng:115.375,cat:"intl",geo:"INTL",diff:"Hard",elev:1700,miles:5.0,photo:"batur",at:"https://www.alltrails.com/trail/indonesia/bali/mount-batur-sunrise-trek"},
+  {id:"kodachadri",name:"Kodachadri Peak",loc:"Shimoga, India",lat:14.05,lng:74.87,cat:"intl",geo:"INTL",diff:"Hard",elev:1900,miles:7.0,photo:"india",at:null},
+  {id:"narasimha",name:"Narasimha Parvatha",loc:"Agumbe, India",lat:13.51,lng:75.09,cat:"intl",geo:"INTL",diff:"Hard",elev:1600,miles:6.0,photo:"india",at:null},
+  {id:"mullayyanagiri",name:"Mullayyanagiri",loc:"Chikmagalur, India",lat:13.4933,lng:75.7133,cat:"intl",geo:"INTL",diff:"Moderate",elev:1200,miles:4.0,photo:"india",at:"https://www.alltrails.com/trail/india/karnataka/mullayanagiri-peak"},
+  {id:"rangaswamy",name:"Rangaswamy Betta",loc:"Kanakpura, India",lat:12.55,lng:77.42,cat:"intl",geo:"INTL",diff:"Moderate",elev:600,miles:3.0,photo:"india",at:null},
+  {id:"mari-kanive",name:"Mari Kanive",loc:"Chitradurga, India",lat:14.2333,lng:76.4,cat:"intl",geo:"INTL",diff:"Moderate",elev:700,miles:3.0,photo:"india",at:null},
+  {id:"madhugiri",name:"Madhugiri",loc:"Tumkur, India",lat:13.6633,lng:77.2061,cat:"intl",geo:"INTL",diff:"Hard",elev:1100,miles:4.0,photo:"india",at:null},
+  {id:"shivagange",name:"Shivagange",loc:"Tumkur, India",lat:13.2283,lng:77.5833,cat:"intl",geo:"INTL",diff:"Moderate",elev:800,miles:3.5,photo:"india",at:null}
+];
+
+let editData = {}; // id -> edited field values
+let editListRendered = false;
+
+function renderEditList() {
+  if (editListRendered) return;
+  editListRendered = true;
+  // Clone full data into editable state
+  FULL_EXISTING.forEach(h => { editData[h.id] = {...h}; });
+  filterEditList();
+}
+
+function filterEditList() {
+  const q = document.getElementById('edit-search').value.toLowerCase();
+  const list = document.getElementById('edit-hike-list');
+  list.innerHTML = '';
+  FULL_EXISTING
+    .filter(h => !q || h.name.toLowerCase().includes(q) || (h.loc||'').toLowerCase().includes(q))
+    .forEach(h => {
+      const d = editData[h.id];
+      const row = document.createElement('div');
+      row.className = 'edit-hike-row';
+      row.id = 'edit-row-' + h.id;
+      row.innerHTML = `
+        <div class="edit-row-header" onclick="toggleEditRow('${h.id}')">
+          <div>
+            <div class="edit-row-name">${h.name}</div>
+            <div class="edit-row-loc">${h.loc} . ${h.miles} mi . ${h.diff}</div>
+          </div>
+          <span class="edit-chevron">v</span>
+        </div>
+        <div class="edit-row-body">
+          <div class="hike-fields" style="margin-top:0">
+            <div class="field-group">
+              <label>Trail Name</label>
+              <input type="text" data-eid="${h.id}" data-field="name" value="${d.name.replace(/"/g,'&quot;')}" oninput="updateEditField(this)" />
+            </div>
+            <div class="field-group">
+              <label>Location</label>
+              <input type="text" data-eid="${h.id}" data-field="loc" value="${(d.loc||'').replace(/"/g,'&quot;')}" oninput="updateEditField(this)" />
+            </div>
+            <div class="field-group">
+              <label>Difficulty</label>
+              <select data-eid="${h.id}" data-field="diff" onchange="updateEditField(this)">
+                ${['Easy','Moderate','Hard','Epic'].map(v=>`<option${v===d.diff?' selected':''}>${v}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Miles</label>
+              <input type="number" step="0.1" data-eid="${h.id}" data-field="miles" value="${d.miles}" oninput="updateEditField(this)" />
+            </div>
+            <div class="field-group">
+              <label>Elev gain (ft)</label>
+              <input type="number" data-eid="${h.id}" data-field="elev" value="${d.elev}" oninput="updateEditField(this)" />
+            </div>
+            <div class="field-group">
+              <label>Category</label>
+              <select data-eid="${h.id}" data-field="cat" onchange="updateEditField(this)">
+                ${['np','bayarea','ca','hawaii','intl','other'].map(v=>`<option value="${v}"${v===d.cat?' selected':''}>${v}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Geo</label>
+              <input type="text" data-eid="${h.id}" data-field="geo" value="${d.geo||''}" maxlength="4" oninput="updateEditField(this)" />
+            </div>
+            <div class="field-group">
+              <label>Photo key</label>
+              <input type="text" data-eid="${h.id}" data-field="photo" value="${d.photo||''}" oninput="updateEditField(this)" />
+            </div>
+            <div class="field-group full">
+              <label>AllTrails URL</label>
+              <input type="url" data-eid="${h.id}" data-field="at" value="${d.at||''}" placeholder="https://www.alltrails.com/trail/..." oninput="updateEditField(this)" />
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <button class="btn btn-primary btn-sm" onclick="generateEditSnippet('${h.id}')">Generate corrected line -></button>
