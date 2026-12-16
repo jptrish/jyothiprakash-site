@@ -458,6 +458,9 @@
 </div>
 
 <script>
+window.onerror = function(msg, src, line, col, err) {
+  document.body.innerHTML = '<div style="padding:40px;font-family:monospace;color:red"><h2>Script error</h2><pre>' + msg + '\nLine: ' + line + '\nCol: ' + col + '\n' + (err && err.stack ? err.stack : '') + '</pre></div>';
+};
 // -- EXISTING HIKES (from your map -- keep this in sync when you add entries) --
 const EXISTING_HIKES = [
   {id:"harding-ice-field",name:"Harding Ice Field",lat:60.065,lng:-149.67,times:1},
