@@ -1,1 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alamere Falls: A Tale of Two Halves — Jyothi Prakash</title>
+<meta name="description" content="How irrationality turned a perfectly happy hike into a rather miserable misadventure: an unofficial shortcut at Alamere Falls, a jungle of thorns, and five lessons in cognitive bias.">
+<meta property="og:title" content="Alamere Falls: A Tale of Two Halves">
+<meta property="og:description" content="How irrationality turned a perfectly happy hike into a rather miserable misadventure.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jyothiprakash.com/writing/alamere-falls/">
+<!-- Optional: add a share image, then uncomment
+<meta property="og:image" content="https://jyothiprakash.com/writing/alamere-falls/images/falls-1.jpg">
+-->
+<style>
+:root{
+  --paper:#f7f5f0;
+  --ink:#242321;
+  --muted:#77736b;
+  --rule:#d9d5cc;
+  --accent:#8b3f32;
+  --green:#1a2e1a;
+  --site-accent:#52ae32;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  line-height:1.78;
+  font-size:18px;
+}
+
+/* NAV */
+nav{
+  background:var(--green);
+  padding:0 20px;
+  display:flex;
+  align-items:center;
+  height:46px;
+}
+.nav-crumb{
+  font-size:12px;
+  font-family:var(--sans);
+  color:rgba(255,255,255,0.55);
+  text-decoration:none;
+  white-space:nowrap;
+}
+.nav-crumb:hover{color:#fff}
+.nav-sep{
+  font-size:12px;
+  font-family:var(--sans);
+  color:rgba(255,255,255,0.3);
+  margin:0 7px;
+}
+.nav-current{
+  font-size:12px;
+  font-family:var(--sans);
+  color:rgba(255,255,255,0.85);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.page{
+  max-width:900px;
+  margin:0 auto;
+  padding:0 28px 100px;
+}
+.hero{
+  padding:92px 0 58px;
+  text-align:center;
+  border-bottom:1px solid var(--rule);
+}
+.kicker{
+  font:600 11px/1.4 var(--sans);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:24px;
+}
+h1{
+  max-width:780px;
+  margin:0 auto 22px;
+  font-weight:400;
+  font-size:clamp(38px,6vw,68px);
+  line-height:1.08;
+  letter-spacing:-.035em;
+}
+.deck{
+  max-width:700px;
+  margin:0 auto;
+  color:#5f5b54;
+  font-size:20px;
+  line-height:1.6;
+  font-style:italic;
+}
+.article{
+  max-width:720px;
+  margin:62px auto 0;
+}
+.article > p:first-child{
+  font-size:21px;
+  line-height:1.72;
+}
+p{margin:0 0 24px}
+
+h2{
+  margin:68px 0 24px;
+  font-weight:400;
+  font-size:clamp(28px,4vw,38px);
+  line-height:1.2;
+  letter-spacing:-.02em;
+}
+h3{
+  margin:44px 0 14px;
+  font-size:20px;
+  line-height:1.4;
+  font-weight:700;
+}
+.bias{
+  display:inline-block;
+  margin-left:10px;
+  padding:2px 10px;
+  border:1px solid var(--accent);
+  border-radius:999px;
+  color:var(--accent);
+  font:600 10.5px/1.6 var(--sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  vertical-align:middle;
+  white-space:nowrap;
+}
+
+blockquote{
+  margin:0 0 24px;
+  padding:4px 0 4px 22px;
+  border-left:3px solid var(--accent);
+  color:#4d4a44;
+  font-style:italic;
+}
+ul{margin:0 0 24px;padding-left:26px}
+li{margin-bottom:6px}
+
+.score{
+  font-weight:700;
+  letter-spacing:.01em;
+}
+
+/* MEDIA */
+figure{margin:36px 0}
+figure img, figure video{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:4px;
+}
+figcaption{
+  margin-top:10px;
+  font:13px/1.5 var(--sans);
+  color:var(--muted);
+  text-align:center;
+}
+.pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.pair.three{grid-template-columns:1fr 1fr 1fr}
+.pair img{aspect-ratio:3/4;object-fit:cover}
+.pair.wide img{aspect-ratio:4/3}
+
+.rule{
+  width:44px;
+  height:1px;
+  background:var(--accent);
+  margin:52px auto;
+}
+.closing{
+  margin-top:78px;
+  padding-top:28px;
+  border-top:1px solid var(--rule);
+}
+
+/* FOOTER NAV */
+.article-footer-nav{
+  margin-top:56px;
+  padding-top:24px;
+  border-top:1px solid var(--rule);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-family:var(--sans);
+}
+.footer-nav-link{
+  font-size:13px;
+  color:var(--site-accent);
+  text-decoration:none;
+  font-weight:500;
+}
+.footer-nav-link:hover{text-decoration:underline}
+
+@media(max-width:650px){
+  body{font-size:17px}
+  .page{padding:0 20px 70px}
+  .hero{padding:60px 0 42px}
+  .deck{font-size:18px}
+  .article{margin-top:42px}
+  .pair.three{grid-template-columns:1fr}
+  .bias{display:table;margin:8px 0 0}
+}
+</style>
+</head>
+<body>
+
+<!-- BREADCRUMB NAV -->
+<nav>
+  <a class="nav-crumb" href="/">jyothiprakash.com</a>
+  <span class="nav-sep">›</span>
+  <a class="nav-crumb" href="/writing">Writing</a>
+  <span class="nav-sep">›</span>
+  <span class="nav-current">Alamere Falls: A Tale of Two Halves</span>
+</nav>
+
+<div class="page">
+<header class="hero">
+  <div class="kicker">Hiking · Point Reyes · Cognitive Biases</div>
+  <h1>Alamere Falls: A Tale of Two Halves</h1>
+  <p class="deck">How irrationality turned a perfectly happy hike into a rather miserable misadventure.</p>
+</header>
+
+<main class="article">
+
+<h2 style="margin-top:0">The Happy Path</h2>
+
+<p>The hike to Alamere Falls was going wonderfully. I had a fairly early start, and the first half of the hike was particularly enjoyable.</p>
+
+<p>One thing I liked about this trail was how the elevation gain was distributed. The first 3.5 miles involved roughly 500 feet of elevation gain, followed by a descent. The next 3.5 miles had another 300 feet or so of climbing. Had I stuck to the regular route on the return, the last stretch would have been manageable too, with roughly 500 feet of climbing between the beach and the road.</p>
+
+<p>Nothing particularly intimidating, especially compared to some of the more challenging hikes I’ve done.</p>
+
+<p>I was also enjoying one of my favorite aspects of hiking: overtaking just about every group I encountered along the way!</p>
+
+<p>Now, this probably needs some explanation. On longer and more challenging hikes (think Cascade Pass, Sunrise + Burroughs, or Cloud’s Rest), I’m generally quite happy with my pace. But every now and then, some impatient hiker comes charging up from behind, behaving as though everyone else on the trail is an obstacle placed there specifically to inconvenience them.</p>
+
+<p>I’m perfectly fine with people wanting to hike at their own pace. But there’s a difference between maintaining a brisk pace and behaving as though everyone ahead of you has some obligation to clear the way. It’s a bit like being honked at while driving because someone wants to travel several miles above the speed limit!</p>
+
+<p>So, when I get an opportunity to maintain my own pace, overtake everyone along the way (without being too pushy, of course), and not have anyone breathing down my neck, it’s a rather satisfying feeling.</p>
+
+<p>Little did I realize that this very same competitive instinct would come back to haunt me in the second half of the hike!</p>
+
+<p>Eventually, I reached the beach. It was lovely to have this relatively secluded stretch almost entirely to myself. I walked along the sand, hugging the rocky cliffs, while keeping a somewhat wary eye on the incoming tide. (If you go, check the tide table first.)</p>
+
+<p>I’m not exactly what you’d call a water enthusiast. In fact, I’m probably one of the most swimming-challenged creatures to have evolved from the primordial soup. So, walking along a beach with the ocean on one side and a rocky cliff on the other isn’t necessarily my idea of a relaxing experience!</p>
+
+<p>It also brought back memories of a rather memorable incident in Kauai a few years ago.</p>
+
+<p>I’d managed to locate what was referred to as “Secret Beach”, despite the route being rather poorly documented. When I asked a local about how to get there, her response was something along the lines of: <em>I’m sorry, I cannot tell you about it because of the kids with you.</em></p>
+
+<p>At the time, our daughters were around 8 and 2.</p>
+
+<p>Naturally, this warning should have been sufficient to put an end to the expedition. But apparently, my judgment around unofficial routes to secluded beaches has a long and somewhat questionable history!</p>
+
+<p>I went ahead anyway, negotiating a rather slippery and tricky descent, with the two-year-old in tow. What’s even more incredible in hindsight is that she was quite adamant about walking down herself!</p>
+
+<p>Once we reached the beach, the three of us were standing on what appeared to be a reasonably elevated rocky surface. I assumed we were safely above the reach of the waves. I was busy admiring the views and taking selfies in various directions when, completely out of nowhere, a gigantic wave arrived and drenched me from head to toe!</p>
+
+<p>Thankfully, the kids, who were a few feet behind me, somehow escaped the soaking. Everyone immediately scrambled away from the beach and towards the climb we’d descended earlier.</p>
+
+<figure>
+  <div class="pair">
+    <img src="images/kauai-1.jpg" alt="Selfie on the rocks at Secret Beach, Kauai, with surf behind" loading="lazy">
+    <img src="images/kauai-2.jpg" alt="Soaked and standing under a tree after the wave at Secret Beach, Kauai" loading="lazy">
+  </div>
+  <figcaption>Secret Beach, Kauai: enjoying the view, then drenched.</figcaption>
+</figure>
+
+<figure>
+  <video controls preload="metadata" playsinline src="images/kauai-climb.mp4"></video>
+  <figcaption>…and my two-year-old defiantly climbing back up.</figcaption>
+</figure>
+
+<p>I still get nightmares thinking about that incident. What if the wave had been a little bigger? What if the kids had been standing where I was?</p>
+
+<p>So, naturally, when I found myself walking along the beach at Alamere Falls, I was reminded of this little adventure. You’d think I’d have learned something from Kauai. Apparently not.</p>
+
+<p>I also spotted a few horseback riders along the beach. That immediately brought back the climax of <em>Planet of the Apes</em>, with Charlton Heston riding on horseback along a secluded beach. For a brief moment, I could almost imagine myself in a post-apocalyptic landscape, discovering the ruins of civilization.</p>
+
+<figure>
+  <img src="images/horse-riders.jpg" alt="Horseback riders on the beach below the cliffs near Alamere Falls" loading="lazy">
+</figure>
+
+<p>Fortunately, there were no such revelations. Just the beautiful, but rugged California coastline!</p>
+
+<p>Eventually, I reached Alamere Falls. The falls themselves were spectacular, and I spent some time enjoying the views. I also made my way up to the top over what was a rather slippery and challenging climb. The “Infinity Falls” view from the top was particularly beautiful.</p>
+
+<figure>
+  <div class="pair three wide">
+    <img src="images/falls-1.jpg" alt="Alamere Falls dropping toward the beach, with me flashing a peace sign" loading="lazy">
+    <img src="images/falls-2.jpg" alt="Water flowing across the rocks above the falls" loading="lazy">
+    <img src="images/falls-3.jpg" alt="The Infinity Falls view from the top, water pouring over the edge toward the beach" loading="lazy">
+  </div>
+</figure>
+
+<p>So far, so good.</p>
+
+<p>And then came the moment when good sense decided to take a break.</p>
+
+<h2>The Temptation</h2>
+
+<p>I had two reasons for considering the unofficial shortcut back.</p>
+
+<p>First, I absolutely hated the prospect of walking another mile or so on the sand. While the tide predictions suggested there was no immediate danger, there was always that little psychological nagging: <em>What if the water decides to defy the predictions today?</em></p>
+
+<p>But the bigger reason was somewhat more embarrassing: competition!</p>
+
+<p>A few people who had started considerably later than me (I hadn’t even seen them leave the parking lot when I started) somehow made it to the falls around the same time I did. I hadn’t encountered them anywhere along the trail, so I figured they must have taken the shortcut from the top.</p>
+
+<p>And, naturally, my competitive instincts kicked in.</p>
+
+<p>It was entirely possible that I was imagining things, but when I saw them laughing and chatting, I couldn’t help feeling they had a rather smug expression on their faces.</p>
+
+<blockquote>Look at this sucker! Walked his 7 miles to get here, while we started later, walked slower, covered two miles less, and still got here ahead of him!</blockquote>
+
+<p>Of course, they were probably laughing about something completely unrelated. But why let facts get in the way of a perfectly good inferiority complex?</p>
+
+<p>So, despite having read multiple warnings on various websites recommending against attempting the unofficial shortcut, I decided to give it a go. There wasn’t even an official route marked on AllTrails.</p>
+
+<p>My reasoning? How hard could it be? The toughest part of the hike was already behind me. Surely, a combination of instinct, common sense and a little bit of navigation would get me through. I just needed to bypass a significant portion of the coastal trail and rejoin it a couple of miles further ahead.</p>
+
+<p>What could possibly go wrong?</p>
+
+<h2>Enter: The Jungle</h2>
+
+<p>For the first few minutes, things seemed reasonably promising. The terrain was rough, but there appeared to be a somewhat trodden path. Nothing particularly alarming.</p>
+
+<p>And then I found myself in the middle of a massive clump of thorny bushes.</p>
+
+<p>Not a few bushes here and there. Bushes everywhere. Thorny, spiny, dried-up shrubs that seemed to have collectively decided that human beings had no business being there.</p>
+
+<p>At this point, I should probably have turned around.</p>
+
+<p>But no. I had already invested some time in this adventure, and the path ahead seemed like the most logical direction to take. Surely, it had to lead somewhere!</p>
+
+<p>This is where irrationality took over. Instead of cutting my losses, I started digging myself into a deeper and deeper hole. Literally and figuratively.</p>
+
+<p>I had started this misadventure around 2:20 PM. By 3:30, I was nowhere close to where I needed to be. Every few minutes, I’d stumble upon a clearing, see some sunlight, and think: <em>Ah, finally! This must be it.</em></p>
+
+<p>Only to discover that I was still hopelessly lost.</p>
+
+<p>Google Maps was proving spectacularly useless. The little blue directional pointer seemed to have developed a personality of its own, rotating through all 360 degrees as if it were conducting a compass calibration experiment. It offered absolutely no useful guidance.</p>
+
+<p>By 3:35 PM, I was beginning to panic. I had accumulated quite a few scratches and wounds from negotiating the thorny bushes and dried shrubs. Even the seemingly harmless ones were quite capable of inflicting damage.</p>
+
+<p>And then, in what turned out to be my one sensible decision in the entire episode, I finally consulted AllTrails.</p>
+
+<p>Which, in hindsight, is something I should have done a good hour earlier!</p>
+
+<p>The picture was immediately clear. I had initially been heading in roughly the right direction (at least as the crow flies), but somewhere along the way, I had lost my bearings and started going around in circles.</p>
+
+<figure>
+  <img src="images/alltrails-track.png" alt="AllTrails map showing my GPS track looping in circles inside a red box, away from the marked trail" loading="lazy">
+  <figcaption>The red box is where I spent the better part of an hour.</figcaption>
+</figure>
+
+<p>My biggest mistake was that I kept gravitating towards clearings and sunlit stretches, assuming that a relatively open area was more likely to be close to the designated trail. Unfortunately, nature had other ideas.</p>
+
+<p>Once AllTrails showed me exactly where I was, I could at least start experimenting. Walk a few feet in one direction, check the GPS, see whether I was getting closer to the trail, and adjust accordingly.</p>
+
+<p>It reminded me of experimentation at work. Testing a bad idea can be expensive: you might be running an experiment that drives suboptimal outcomes, and the opportunity cost of learning something the hard way can be substantial.</p>
+
+<p>Here, the economics were somewhat more immediate. Every few feet of experimentation came with a price: another round of bushwhacking through thorny, spiny shrubs. I didn’t even have a stick to beat them back with. My hiking boots, arms and legs were essentially the experimental subjects. And each decision had to be made after a minute or two of walking, not nearly enough samples to reach statistical significance 😅.</p>
+
+<p>And the irony was that the <em>right direction</em> was almost always the most difficult one to take!</p>
+
+<p>I was in no mood to exercise patience and look for a cleaner, more circuitous route around the vegetation. Instead, I chose the brute-force approach. If there was a bush in the way, I trampled it. If there was a gap, I squeezed through it. If there was a shrub, I ducked, crawled or contorted myself around it.</p>
+
+<p>At some point, hiking had turned into an obstacle course designed by someone with a particularly sadistic sense of humor.</p>
+
+<p>I kept trusting the AllTrails navigation, even though I couldn’t see anything resembling a road or a trail. Until the very last moment, I had absolutely no idea that the road was anywhere nearby.</p>
+
+<p>But finally, around 3:50–3:55 PM, I emerged from the vegetation and spotted the road!</p>
+
+<p class="score">Google Maps: 0. AllTrails: 100.</p>
+
+<p>The relief was immense. I had made it!</p>
+
+<p>I walked a little further along the designated trail and started feeling the soreness all over. But the psychological relief of having escaped that jungle was so overwhelming that I barely registered the physical discomfort.</p>
+
+<p>When I reached a bridge, I took off my shoes and managed to extract a couple of incredibly fine thorns that had somehow penetrated even the fairly rugged soles of my Columbia hiking boots. I still don’t know how they managed that feat.</p>
+
+<p>The walk back to the trailhead was considerably more pleasant. The sunset was beautiful, and it provided a welcome distraction from the scratches, bruises and general misery of the preceding hour.</p>
+
+<figure>
+  <div class="pair wide">
+    <img src="images/sunset-1.jpg" alt="Selfie at golden hour on the hillside trail back to the trailhead" loading="lazy">
+    <img src="images/sunset-2.jpg" alt="Sunset over the Pacific framed by silhouetted trees" loading="lazy">
+  </div>
+</figure>
+
+<p>It was only after the two-hour drive back home, when I got out of the car, that the physical consequences of my little adventure really started to sink in. I could barely lift my feet!</p>
+
+<h2>The Economics of a Shortcut</h2>
+
+<p>Let’s look at the numbers.</p>
+
+<ul>
+  <li>Approximately 12 miles of hiking (around 7 miles on the way in and 5 on the return).</li>
+  <li>Roughly 90–95 minutes spent navigating the unofficial shortcut (about 2:20 to 3:50).</li>
+  <li>About two miles of distance saved, at least on paper.</li>
+  <li>A considerable collection of scratches, bruises and new holes in my hiking confidence.</li>
+</ul>
+
+<p>Had I simply stuck to the regular coastal trail, the stretch from there to the point where I rejoined the road would have been about three miles: one on sand, then roughly 500 feet of climbing over the next two miles. That would probably have taken me around 60–70 minutes. The shortcut was roughly one mile, and it took me 90–95 minutes of bushwhacking through hell.</p>
+
+<p>In other words, I spent an additional 25–30 minutes to save two miles, while subjecting myself to considerably more physical punishment.</p>
+
+<p>Was this a Pyrrhic victory? A classic case of false economy? Or perhaps a Faustian bargain in which I traded my knees, ankles and a fair amount of skin for a couple of miles of walking?</p>
+
+<p>Whatever the terminology, the ROI was spectacularly negative!</p>
+
+<p>And the physical soreness wasn’t even primarily from the 12 miles of walking. I’ve done considerably longer hikes without these kinds of after-effects. It was the constant bending, crouching, crawling under bushes, awkwardly negotiating obstacles and forcing my way through vegetation that really took its toll.</p>
+
+<p>The day after the hike, I’m still nursing sore knees and ankles.</p>
+
+<p>But the interesting part of this story isn’t just the terrible economics of the shortcut. It’s how many different cognitive biases and questionable instincts conspired to get me there in the first place.</p>
+
+<h2>A Few Lessons (Mostly Learned the Hard Way)</h2>
+
+<h3>1. Beware of the sunk-cost fallacy. <span class="bias">Sunk-cost fallacy</span></h3>
+
+<p>I should probably have turned around within the first few minutes, when it became clear that the terrain was getting increasingly difficult.</p>
+
+<p>But having already invested some time and effort, I kept telling myself that I might as well see it through. The more time I invested, the harder it became to abandon the attempt.</p>
+
+<p>The rational decision is to evaluate the costs and benefits from this point onwards, not to justify the investment already made. Unfortunately, my brain apparently hadn’t received that memo.</p>
+
+<h3>2. Sometimes, a little collaboration beats brute-force problem solving. <span class="bias">Overconfidence bias</span></h3>
+
+<p>There was another group of younger guys exploring a route through the vegetation. They seemed to be in much the same predicament as me, with no clear idea of where to go.</p>
+
+<p>I tried striking up a conversation, but they didn’t seem particularly interested. They were spending quite a bit of time analyzing possible routes, whereas I was convinced that a little action and instinct would get me through.</p>
+
+<p>In retrospect, I should have persisted. Perhaps between us, we could have figured out a better route.</p>
+
+<p>There was also the earlier group of hikers (the smug batch, who I imagined were laughing at me) who had apparently taken the shortcut successfully. I should have asked them how they had navigated it, whether there were any clear markers, or whether the route was actually identifiable.</p>
+
+<p>Of course, there was a small logistical complication: I hadn’t decided to take the shortcut when I climbed up, and they had already made their way down by then. But I could at least have asked them before embarking on the return journey. A little humility and information gathering might have saved me a lot of trouble.</p>
+
+<h3>3. Use the right tools for the job. <span class="bias">Default bias</span></h3>
+
+<p>Google Maps might be perfectly adequate for navigating city streets, but it clearly wasn’t the right tool for this particular wilderness adventure. I reached for the tool I always reach for. AllTrails did a considerably better job of showing my actual position relative to the intended route, and I should have consulted it much earlier.</p>
+
+<p>The lesson isn’t that one app is better than another. It’s about understanding the strengths and limits of the tools available to you.</p>
+
+<h3>4. Brute force isn’t always the answer. <span class="bias">Streetlight effect</span> <span class="bias">Action bias</span></h3>
+
+<p>I kept gravitating towards clearings and sunlit stretches, assuming that they would eventually lead me to a more navigable route.</p>
+
+<p>They didn’t.</p>
+
+<p>That’s the streetlight effect: searching where the looking is easiest, not where the answer is. And once I had access to GPS feedback and could identify the general direction I needed to head in, action bias took over. I was too impatient to find a sensible way around the vegetation, and kept forcing my way through whatever was directly in front of me.</p>
+
+<p>Sometimes, the shortest path between two points is neither the easiest nor the smartest. And sometimes, taking a few extra steps around an obstacle is considerably better than trying to bulldoze your way through it.</p>
+
+<h3>5. Not everything is a race. <span class="bias">Social comparison</span></h3>
+
+<p>This is probably the biggest lesson.</p>
+
+<p>I had been enjoying the first half of the hike, overtaking other groups and feeling good about my pace. But somewhere along the way, that harmless satisfaction turned into an unhealthy need to compare myself with others.</p>
+
+<p>Those people who supposedly took the shortcut and arrived ahead of me? They weren’t competing with me. They probably weren’t even thinking about me!</p>
+
+<p>And even if they were, so what?</p>
+
+<p>Everyone has their own pace, their own objectives and their own way of enjoying a hike. There’s absolutely no reason to turn a beautiful outdoor experience into a race against imaginary competitors.</p>
+
+<p>The irony is that the very competitive instinct that had made the first half of the hike enjoyable was what contributed to the misery of the second half.</p>
+
+<p>Sometimes, you just need to slow down, enjoy the scenery and let other people get ahead.</p>
+
+<p>And perhaps, most importantly, don’t let your ego make decisions on your behalf!</p>
+
+<div class="closing">
+  <p>Alamere Falls was spectacular. The Infinity Falls at the top were beautiful. The secluded beach, the horseback riders and the sunset were all wonderful memories.</p>
+
+  <p>But the unofficial shortcut? Never again.</p>
+
+  <p>Sometimes, the scenic route is the shortcut. And sometimes, the shortcut is just a very expensive way of discovering how many thorns can fit into a square foot of California vegetation!</p>
+
+  <p class="score">Google Maps: 0. AllTrails: 100. Irrationality: −100.</p>
+</div>
+
+<div class="article-footer-nav">
+  <a class="footer-nav-link" href="/writing">← All writing</a>
+  <a class="footer-nav-link" href="/">jyothiprakash.com</a>
+</div>
+
+</main>
+</div>
+
+</body>
+</html>
 
