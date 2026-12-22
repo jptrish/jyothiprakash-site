@@ -1,0 +1,7 @@
+# Personal route traces and generated review artifacts are private/local.
+*.gpx
+gpx-review*.json
+gpx-review*.html
+review-output/
+inbox/
+archive/
