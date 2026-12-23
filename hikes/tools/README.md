@@ -8,7 +8,7 @@ human-reviewed decision file. They do not edit the live map.
 Requires Python 3.9+; no third-party packages.
 
 ```bash
-python3 hikes/tools/gpx_review.py --map hikes/index.html --out /tmp/gpx-review.json ~/Hike\\ GPX\\ Inbox/*.gpx
+python3 hikes/tools/gpx_review.py --map hikes/index.html --out /tmp/gpx-review.json ~/Hike\ GPX\ Inbox/*.gpx
 ```
 
 The report contains each track's name, distance, elapsed time, elevation
