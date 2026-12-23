@@ -22,10 +22,19 @@ python3 hikes/tools/gpx_review_ui.py --report /tmp/gpx-review.json --map hikes/i
 open /tmp/gpx-review.html
 ```
 
-For each candidate, the local review page provides an AllTrails-focused web
-search link. Open the results, inspect the actual trail page and route, paste
-the exact URL, and explicitly confirm it. Search results are not automatically
-selected or trusted. You may leave the URL blank if no correct page is found.
+For each candidate, the local review page now shows ranked recommendations
+from existing map records that already have saved AllTrails URLs. Ranking uses
+trail-name similarity, distance from the GPX midpoint to the map pin, and
+recorded mileage. These are heuristic hints, not verified matches. It also
+provides several focused web searches for other AllTrails trail listings.
+Open the actual trail page, inspect the route and location, paste the exact URL,
+and explicitly confirm it. Nothing is automatically selected or trusted.
+You may leave the URL blank if no correct page is found.
+
+The recommendation list is generated entirely offline from the map data already
+in the repository. The web-search links open in your browser; this script does
+not scrape search results or call AllTrails. It therefore cannot discover and
+rank brand-new AllTrails listings automatically.
 
 Choose one explicit decision for every GPX:
 - Add as a new hike.
