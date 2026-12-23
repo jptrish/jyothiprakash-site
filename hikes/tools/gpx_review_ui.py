@@ -45,7 +45,7 @@ DATA.candidates.forEach((c,i)=>{
  '<div id="wrap'+i+'" hidden><label>Exact existing hike</label><select id="existing'+i+'"><option value="">Select existing hike…</option>'+options+'</select></div><p id="valid'+i+'" class="muted">No decision saved yet.</p>';
  root.appendChild(a);
  const action=a.querySelector("#action"+i),url=a.querySelector("#url"+i),verified=a.querySelector("#verified"+i),existing=a.querySelector("#existing"+i),wrap=a.querySelector("#wrap"+i),valid=a.querySelector("#valid"+i);
- function check(){wrap.hidden=action.value!=="repeat_existing";let ok=!!action.value&&(action.value!=="repeat_existing"||!!existing.value);if(url.value.trim()&&!/^https:\/\/(www\.)?alltrails\.com\//i.test(url.value.trim()))ok=false;if(verified.checked&&!url.value.trim())ok=false;a.dataset.valid=ok?"1":"0";valid.textContent=ok?"Decision complete.":"Choose a decision; repeat visits need an existing hike. Confirmed URLs must be AllTrails links.";valid.className=ok?"good":"bad";}
+ function check(){wrap.hidden=action.value!=="repeat_existing";let ok=!!action.value&&(action.value!=="repeat_existing"||!!existing.value);if(url.value.trim()&&!/^https:\/\/(www\.)?alltrails\.com\//i.test(url.value.trim()))ok=false;if(verified.checked&&!url.value.trim())ok=false;if(url.value.trim()&&!verified.checked)ok=false;a.dataset.valid=ok?"1":"0";valid.textContent=ok?"Decision complete.":"Choose a decision; repeat visits need an existing hike. Confirmed URLs must be AllTrails links.";valid.className=ok?"good":"bad";}
  [action,url,verified,existing].forEach(x=>x.addEventListener("change",check));
 });
 document.getElementById("export").addEventListener("click",()=>{
