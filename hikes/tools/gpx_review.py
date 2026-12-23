@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import difflib
 import hashlib
 import json
 import math
@@ -44,7 +45,8 @@ def read_map_records(path):
         name, lat, lon = string_field("name"), number_field("lat"), number_field("lng")
         if name and lat is not None and lon is not None:
             records.append({"id": string_field("id"), "name": name,
-                            "location": string_field("loc"), "lat": lat, "lng": lon})
+                            "location": string_field("loc"), "lat": lat, "lng": lon,
+                            "miles": number_field("miles"), "at": string_field("at")})
     if not records:
         raise ValueError("No hike records could be parsed from the map")
     return records
@@ -97,6 +99,53 @@ def parse_gpx(path):
     }
 
 
+
+def recommendation_score(candidate, hike):
+    """Rank existing map hikes as possible AllTrails listing matches (advisory only)."""
+    def tokens(value):
+        words = re.findall(r"[a-z0-9]+", (value or "").lower())
+        ignored = {"trail", "hike", "loop", "via", "the", "and", "to", "of"}
+        return set(words) - ignored
+
+    a, b = tokens(candidate["name"]), tokens(hike["name"])
+    overlap = len(a & b) / max(1, len(a | b))
+    sequence = difflib.SequenceMatcher(None, candidate["name"].lower(), hike["name"].lower()).ratio()
+    name_score = max(overlap, sequence * 0.75)
+    km = haversine_km(
+        (candidate["midpoint"]["lat"], candidate["midpoint"]["lng"]),
+        (hike["lat"], hike["lng"]),
+    )
+    location_score = max(0.0, 1.0 - km / 40.0)
+    if candidate.get("distance_miles") and hike.get("miles"):
+        ratio = min(candidate["distance_miles"], hike["miles"]) / max(candidate["distance_miles"], hike["miles"])
+        distance_score = ratio
+    else:
+        distance_score = 0.0
+    score = 0.65 * name_score + 0.25 * location_score + 0.10 * distance_score
+    reasons = []
+    if name_score >= 0.35:
+        reasons.append("similar trail name")
+    if km <= 10:
+        reasons.append(f"map pin {km:.1f} km from GPX midpoint")
+    if distance_score >= 0.75:
+        reasons.append("similar recorded distance")
+    return {
+        "id": hike["id"], "name": hike["name"], "location": hike["location"],
+        "alltrails_url": hike.get("at") or None,
+        "score": round(score * 100),
+        "name_similarity": round(name_score * 100),
+        "pin_distance_km": round(km, 1),
+        "distance_similarity": round(distance_score * 100),
+        "reasons": reasons,
+    }
+
+
+def recommend_existing_hikes(candidate, existing, limit=5):
+    ranked = [recommendation_score(candidate, hike) for hike in existing if hike.get("at")]
+    ranked.sort(key=lambda item: (item["score"], -item["pin_distance_km"]), reverse=True)
+    return ranked[:limit]
+
+
 def build_report(gpx_paths, map_path):
     existing = read_map_records(map_path)
     candidates = []
@@ -110,6 +159,7 @@ def build_report(gpx_paths, map_path):
             "location": nearest["location"], "approx_distance_km": round(distance, 1)
         }
         item["duplicate_hint"] = "review-nearby" if distance <= 5 else "no-nearby-map-pin"
+        item["alltrails_recommendations"] = recommend_existing_hikes(item, existing)
         item["suggested_action"] = "manual-review"
         candidates.append(item)
     seen = {}
