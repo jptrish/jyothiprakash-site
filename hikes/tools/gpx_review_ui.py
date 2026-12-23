@@ -44,7 +44,7 @@ DATA.candidates.forEach((c,i)=>{
  a.innerHTML="<h2>"+(i+1)+". "+esc(c.name)+"</h2>"+
  '<div class="grid"><div><b>Distance:</b> '+esc(c.distance_miles)+' mi</div><div><b>Duration:</b> '+esc(c.duration_minutes??"unknown")+' min</div><div><b>Elevation gain:</b> '+esc(c.elevation_gain_m??"unknown")+' m</div><div><b>Start UTC:</b> '+esc(c.track_start_utc??"unknown")+'</div><div><b>Nearest map pin:</b> '+esc(near.name??"none")+' ('+esc(near.approx_distance_km??"?")+' km)</div></div>'+
  '<p class="muted">Source: '+esc(c.source_file)+' · Track fingerprint: '+esc(c.fingerprint)+'</p>'+
- '<h3>Ranked recommendations from your existing map</h3>'+recsHtml+
+ '<h3>Ranked recommendations from your existing map</h3>'+recHtml+
  '<p class="muted">These rank saved AllTrails listings using trail-name similarity, distance from the GPX midpoint to the map pin, and recorded mileage. Scores are heuristics, not verified matches.</p>'+
  '<h3>Search for other AllTrails listings</h3><ul>'+searchHtml+'</ul>'+
  '<label>AllTrails URL (optional)</label><input type="url" id="url'+i+'" placeholder="https://www.alltrails.com/trail/...">'+
