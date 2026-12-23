@@ -104,13 +104,13 @@ def parse_gpx(path):
 
 def normalize_trail_search_name(name):
     """Remove activity-log wording while preserving the likely curated trail name."""
-    value = re.sub(r"\\s+", " ", (name or "")).strip(" -–—")
+    value = re.sub(r"\s+", " ", (name or "")).strip(" -–—")
     prefixes = (
-        r"^(?:(?:early|late)\\s+)?(?:morning|afternoon|evening|night|weekend|quick|daily)\\s+",
-        r"^(?:recorded|completed|finished)\\s+",
-        r"^(?:my\\s+)?(?:hike|hiking|walk|walking|trail\\s+run|run)\\s+(?:at|on|to|through|around)\\s+",
-        r"^(?:hiked|walked|ran)\\s+(?:at|on|to|through|around)\\s+",
-        r"^(?:activity|workout)\\s+(?:at|on|for)\\s+",
+        r"^(?:(?:early|late)\s+)?(?:morning|afternoon|evening|night|weekend|quick|daily)\s+",
+        r"^(?:recorded|completed|finished)\s+",
+        r"^(?:my\s+)?(?:hike|hiking|walk|walking|trail\s+run|run)\s+(?:at|on|to|through|around)\s+",
+        r"^(?:hiked|walked|ran)\s+(?:at|on|to|through|around)\s+",
+        r"^(?:activity|workout)\s+(?:at|on|for)\s+",
     )
     changed = True
     while changed:
@@ -119,10 +119,8 @@ def normalize_trail_search_name(name):
             cleaned = re.sub(pattern, "", value, flags=re.IGNORECASE).strip(" -–—")
             if cleaned != value:
                 value, changed = cleaned, True
-    value = re.sub(r"\\s+(?:\\|)?\\s*(?:alltrails(?:\\.com)?|gpx track)$", "", value, flags=re.IGNORECASE)
-    return re.sub(r"\\s+", " ", value).strip(" -–—") or (name or "").strip()
-
-
+    value = re.sub(r"\s+(?:\|)?\s*(?:alltrails(?:\.com)?|gpx track)$", "", value, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", value).strip(" -–—") or (name or "").strip()
 
 def recommendation_score(candidate, hike):
     """Rank existing map hikes as possible AllTrails listing matches (advisory only)."""
