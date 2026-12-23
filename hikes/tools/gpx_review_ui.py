@@ -32,16 +32,18 @@ const root=document.getElementById("items");
 document.getElementById("summary").textContent=DATA.candidates.length+" GPX candidate(s), compared with "+DATA.existing_hikes.length+" existing hikes.";
 DATA.candidates.forEach((c,i)=>{
  const a=document.createElement("article"), near=c.nearest_existing_hike||{};
+ const searchName=c.alltrails_search_name||c.name;
  const queries=[
-   {label:"Trail name",q:'site:alltrails.com/trail "'+c.name+'"'},
-   {label:"Trail name + nearby area",q:"site:alltrails.com/trail "+c.name+" "+c.nearest_existing_hike?.location},
-   {label:"Trail name + distance",q:"site:alltrails.com/trail "+c.name+" "+c.distance_miles+" miles"}
+   {label:"Cleaned trail name (exact)",q:'site:alltrails.com/trail "'+searchName+'"'},
+   {label:"Cleaned trail name (broader)",q:"site:alltrails.com/trail "+searchName},
+   {label:"Cleaned name + recorded distance",q:"site:alltrails.com/trail "+searchName+" "+c.distance_miles+" miles"}
  ];
  const recs=c.alltrails_recommendations||[];
  const recHtml=recs.length?'<ol class="recs">'+recs.map(r=>'<li><b>'+esc(r.name)+'</b> <span class="muted">('+esc(r.score)+' match score)</span><br><span class="muted">'+esc(r.location)+' · map pin '+esc(r.pin_distance_km)+' km away · '+esc(r.reasons.join("; ")||"weak name/location overlap")+'</span><br>'+(r.alltrails_url?'<a target="_blank" rel="noopener" href="'+esc(r.alltrails_url)+'">Open existing AllTrails listing</a>':'No saved AllTrails URL')+'</li>').join("")+'</ol>':'<p class="muted">No existing map listing was a useful recommendation.</p>';
  const searchHtml=queries.map(q=>'<li><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(q.q)+'">'+esc(q.label)+' search</a></li>').join("");
  const options=DATA.existing_hikes.map(h=>'<option value="'+esc(h.id)+'">'+esc(h.name)+(h.location?" — "+esc(h.location):"")+"</option>").join("");
  a.innerHTML="<h2>"+(i+1)+". "+esc(c.name)+"</h2>"+
+ '<p class="muted">Suggested AllTrails search name: <b>'+esc(searchName)+'</b>'+(searchName!==c.name?' · cleaned from the original GPX title':'')+'</p>'+
  '<div class="grid"><div><b>Distance:</b> '+esc(c.distance_miles)+' mi</div><div><b>Duration:</b> '+esc(c.duration_minutes??"unknown")+' min</div><div><b>Elevation gain:</b> '+esc(c.elevation_gain_m??"unknown")+' m</div><div><b>Start UTC:</b> '+esc(c.track_start_utc??"unknown")+'</div><div><b>Nearest map pin:</b> '+esc(near.name??"none")+' ('+esc(near.approx_distance_km??"?")+' km)</div></div>'+
  '<p class="muted">Source: '+esc(c.source_file)+' · Track fingerprint: '+esc(c.fingerprint)+'</p>'+
  '<h3>Ranked recommendations from your existing map</h3>'+recHtml+
