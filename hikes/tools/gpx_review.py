@@ -142,6 +142,9 @@ def recommendation_score(candidate, hike):
 
 def recommend_existing_hikes(candidate, existing, limit=5):
     ranked = [recommendation_score(candidate, hike) for hike in existing if hike.get("at")]
+    # Avoid presenting arbitrary low-scoring records as recommendations.
+    ranked = [item for item in ranked
+              if item["name_similarity"] >= 20 or item["pin_distance_km"] <= 15]
     ranked.sort(key=lambda item: (item["score"], -item["pin_distance_km"]), reverse=True)
     return ranked[:limit]
 
